@@ -1,0 +1,27 @@
+{
+  "method": "Count instructions in the complete backward-branch loop body of each linked image (objdump -d). One instruction is one decoded/executed instruction even if it is 16-bit compressed.",
+  "kernels": {
+    "alu_dep": {"data_ops": 16, "loop_control": 2, "instr_per_iter": 18, "mix": "dependent integer adds"},
+    "alu_indep": {"data_ops": 16, "loop_control": 2, "instr_per_iter": 18, "mix": "integer adds across three independent accumulators"},
+    "mul_dep": {"data_ops": 16, "loop_control": 2, "instr_per_iter": 18, "mix": "dependent low-32-bit integer multiplies"},
+    "mul_indep": {"data_ops": 16, "loop_control": 2, "instr_per_iter": 18, "mix": "low-32-bit multiplies across four independent accumulators"},
+    "load_dep": {"data_ops": 8, "loop_control": 2, "instr_per_iter": 10, "mix": "dependent 32-bit word loads, warmed internal SRAM, same hot address"}
+  },
+  "images": {
+    "STM32F407VET6": {
+      "addresses": {"alu_dep": "0x200006d4", "alu_indep": "0x200006fc", "mul_dep": "0x20000730", "mul_indep": "0x20000780", "load_dep": "0x200007f8"},
+      "body_bytes": {"alu_dep": 36, "alu_indep": 36, "mul_dep": 68, "mul_indep": 68, "load_dep": 20},
+      "evidence": "firmware/stm32/artifacts/ipc_bench_stm32.disasm.txt"
+    },
+    "ESP32-S3-N16R8": {
+      "addresses": {"alu_dep": "0x40377788", "alu_indep": "0x403766b4", "mul_dep": "0x403766f0", "mul_indep": "0x40376730", "load_dep": "0x403777b4"},
+      "body_bytes": {"alu_dep": 37, "alu_indep": 37, "mul_dep": 53, "mul_indep": 53, "load_dep": 21},
+      "evidence": "firmware/esp32/artifacts/s3/ipc_bench_s3.disasm.txt"
+    },
+    "ESP32-S31-N16R16V": {
+      "addresses": {"alu_dep": "0x2f002788", "alu_indep": "0x2f0027b2", "mul_dep": "0x2f0027f2", "mul_indep": "0x2f002824", "load_dep": "0x2f002876"},
+      "body_bytes": {"alu_dep": 36, "alu_indep": 36, "mul_dep": 36, "mul_indep": 36, "load_dep": 20},
+      "evidence": "firmware/esp32/artifacts/s31/ipc_bench_s31.disasm.txt"
+    }
+  }
+}

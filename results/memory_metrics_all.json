@@ -1,0 +1,6649 @@
+{
+  "s31_capture_check": {
+    "json_records": 512,
+    "meta_count": 1,
+    "begin_count": 17,
+    "done_count": 1,
+    "jobs": [
+      {
+        "impl": "tlsf_v2",
+        "pool": 65536,
+        "external": 0,
+        "results": 29
+      },
+      {
+        "impl": "tlsf_of",
+        "pool": 65536,
+        "external": 0,
+        "results": 29
+      },
+      {
+        "impl": "multiheap",
+        "pool": 65536,
+        "external": 0,
+        "results": 29
+      },
+      {
+        "impl": "memsuite",
+        "pool": 65536,
+        "external": 0,
+        "results": 29
+      },
+      {
+        "impl": "seg",
+        "pool": 65536,
+        "external": 0,
+        "results": 29
+      },
+      {
+        "impl": "chain",
+        "pool": 65536,
+        "external": 0,
+        "results": 29
+      },
+      {
+        "impl": "bitmap",
+        "pool": 65536,
+        "external": 0,
+        "results": 29
+      },
+      {
+        "impl": "halfit",
+        "pool": 65536,
+        "external": 0,
+        "results": 29
+      },
+      {
+        "impl": "rtthread",
+        "pool": 65536,
+        "external": 0,
+        "results": 29
+      },
+      {
+        "impl": "rtthread_of",
+        "pool": 65536,
+        "external": 0,
+        "results": 29
+      },
+      {
+        "impl": "libc",
+        "pool": 65536,
+        "external": 0,
+        "results": 29
+      },
+      {
+        "impl": "fr4_64",
+        "pool": 65536,
+        "external": 0,
+        "results": 29
+      },
+      {
+        "impl": "fr5",
+        "pool": 65536,
+        "external": 0,
+        "results": 29
+      },
+      {
+        "impl": "tlsf_v2",
+        "pool": 1048576,
+        "external": 1,
+        "results": 29
+      },
+      {
+        "impl": "multiheap",
+        "pool": 1048576,
+        "external": 1,
+        "results": 29
+      },
+      {
+        "impl": "seg",
+        "pool": 1048576,
+        "external": 1,
+        "results": 29
+      },
+      {
+        "impl": "fr5",
+        "pool": 1048576,
+        "external": 1,
+        "results": 29
+      }
+    ],
+    "all_29_results_per_job": true,
+    "total_result_records": 493
+  },
+  "s31_meta": {
+    "meta": 1,
+    "platform": "ESP32-S31-N16R16V",
+    "compiler": "riscv32-esp-elf-gcc 15.2.0",
+    "psram": 1,
+    "free_int": 182899,
+    "free_ext": 16774632,
+    "cycles_per_ns_x1000": 320,
+    "iters": 1
+  },
+  "s31_second_run": {
+    "meta": null,
+    "internal_64k": null
+  },
+  "s31_partial_retry": {
+    "meta": {
+      "meta": 1,
+      "platform": "ESP32-S31-N16R16V",
+      "compiler": "riscv32-esp-elf-gcc 15.2.0",
+      "psram": 1,
+      "free_int": 182899,
+      "free_ext": 16774632,
+      "cycles_per_ns_x1000": 320,
+      "iters": 1
+    },
+    "json_records": 263,
+    "complete_impls": [
+      "tlsf_v2",
+      "tlsf_of",
+      "multiheap",
+      "memsuite",
+      "seg",
+      "chain",
+      "bitmap",
+      "halfit"
+    ],
+    "incomplete_impl": "rtthread",
+    "completed_metrics": {
+      "tlsf_v2|65536|0": {
+        "impl": "tlsf_v2",
+        "pool": 65536,
+        "external": 0,
+        "thr_mixed_ns": 1789.43,
+        "thr_ops": 100000,
+        "thr_fail": 0,
+        "thr_corrupt": 0,
+        "fixed": {
+          "16": 985.41,
+          "32": 981.58,
+          "64": 982.88,
+          "128": 982.11,
+          "256": 974.23,
+          "1024": 975.36
+        },
+        "scale": {
+          "8": 1694.2,
+          "16": 1692.46,
+          "32": 1683.66,
+          "64": 1670.66,
+          "128": 1657.46,
+          "256": 1637.33
+        },
+        "lat": {
+          "p50_cyc": 1353.125,
+          "p90_cyc": 1646.875,
+          "p99_cyc": 2703.125,
+          "p999_cyc": 5834.375,
+          "max_cyc": 5834.375
+        },
+        "cap": {
+          "largest": 63480,
+          "largest_pct": 96.8,
+          "fill16": 43680,
+          "fill24": 49128,
+          "fill32": 52416,
+          "fill32_pct": 79.9
+        },
+        "min": {
+          "min_alloc": 1,
+          "bs1": 8,
+          "bs8": 8,
+          "bs16": 16,
+          "bs32": 32,
+          "bs64": 64,
+          "ovh_min": 0,
+          "ovh_max": 7
+        },
+        "stress": {
+          "ops": 375000,
+          "total_ns": 691831000,
+          "ns": 1844.8826666666666,
+          "corrupt": 0,
+          "fail_ppm": 32,
+          "peak": 57726,
+          "pass": 1
+        },
+        "stab": {
+          "w": [
+            54375000,
+            54344000,
+            54129000,
+            54474000,
+            54250000,
+            54293000
+          ],
+          "drift": 0.99,
+          "leak": 0,
+          "w_avail": [
+            65520,
+            65520,
+            65520,
+            65520,
+            65520,
+            65520
+          ]
+        },
+        "frag": {
+          "first_blocks": 456,
+          "first_bytes": 60253,
+          "refill_bytes": 34090,
+          "largest_after_holes": 16376,
+          "largest_pct": 24.9
+        },
+        "scen": {
+          "scenario_proto": {
+            "ns": 3433.48,
+            "fail_ppm": 0,
+            "peak": 1953,
+            "peak_block": 128
+          },
+          "scenario_gui": {
+            "ns": 1432.07,
+            "fail_ppm": 14553,
+            "peak": 62412,
+            "peak_block": 512
+          },
+          "scenario_sensor": {
+            "ns": 3402.62,
+            "fail_ppm": 0,
+            "peak": 730,
+            "peak_block": 96
+          },
+          "scenario_json": {
+            "ns": 3572.52,
+            "fail_ppm": 0,
+            "peak": 10579,
+            "peak_block": 1024
+          },
+          "scenario_log": {
+            "ns": 1031.45,
+            "fail_ppm": 3745,
+            "peak": 64203,
+            "peak_block": 4096
+          },
+          "scenario_audio": {
+            "ns": 915.87,
+            "fail_ppm": 350,
+            "peak": 65442,
+            "peak_block": 8192
+          },
+          "scenario_task": {
+            "ns": 1947.64,
+            "fail_ppm": 773,
+            "peak": 60885,
+            "peak_block": 2048
+          },
+          "scenario_stream": {
+            "ns": 2237.25,
+            "fail_ppm": 40864,
+            "peak": 63708,
+            "peak_block": 4096
+          },
+          "scenario_mixed": {
+            "ns": 2342.37,
+            "fail_ppm": 10445,
+            "peak": 63036,
+            "peak_block": 2048
+          }
+        },
+        "smoke_pass": 1
+      },
+      "tlsf_of|65536|0": {
+        "impl": "tlsf_of",
+        "pool": 65536,
+        "external": 0,
+        "thr_mixed_ns": 2631.26,
+        "thr_ops": 100000,
+        "thr_fail": 0,
+        "thr_corrupt": 0,
+        "fixed": {
+          "16": 2246.28,
+          "32": 2254.02,
+          "64": 2400.55,
+          "128": 2442.65,
+          "256": 2365.33,
+          "1024": 2365.02
+        },
+        "scale": {
+          "8": 2634.66,
+          "16": 2606.46,
+          "32": 2555.06,
+          "64": 2504.46,
+          "128": 2492.6,
+          "256": 2398.4
+        },
+        "lat": {
+          "p50_cyc": 1862.5,
+          "p90_cyc": 2762.5,
+          "p99_cyc": 4206.25,
+          "p999_cyc": 8428.125,
+          "max_cyc": 8428.125
+        },
+        "cap": {
+          "largest": 63488,
+          "largest_pct": 96.8,
+          "fill16": 51744,
+          "fill24": 55440,
+          "fill32": 57472,
+          "fill32_pct": 87.6
+        },
+        "min": {
+          "min_alloc": 1,
+          "bs1": 12,
+          "bs8": 12,
+          "bs16": 16,
+          "bs32": 32,
+          "bs64": 64,
+          "ovh_min": 0,
+          "ovh_max": 11
+        },
+        "stress": {
+          "ops": 375000,
+          "total_ns": 1003478000,
+          "ns": 2675.941333333333,
+          "corrupt": 0,
+          "fail_ppm": 16,
+          "peak": 58394,
+          "pass": 1
+        },
+        "stab": {
+          "w": [
+            79832000,
+            79853000,
+            79763000,
+            79796000,
+            79662000,
+            79850000
+          ],
+          "drift": 1.0,
+          "leak": 0,
+          "w_avail": [
+            64676,
+            64676,
+            64676,
+            64676,
+            64676,
+            64676
+          ]
+        },
+        "frag": {
+          "first_blocks": 464,
+          "first_bytes": 61641,
+          "refill_bytes": 36446,
+          "largest_after_holes": 15872,
+          "largest_pct": 24.2
+        },
+        "scen": {
+          "scenario_proto": {
+            "ns": 5045.9,
+            "fail_ppm": 0,
+            "peak": 1953,
+            "peak_block": 128
+          },
+          "scenario_gui": {
+            "ns": 2140.36,
+            "fail_ppm": 16603,
+            "peak": 62174,
+            "peak_block": 512
+          },
+          "scenario_sensor": {
+            "ns": 5132.22,
+            "fail_ppm": 0,
+            "peak": 730,
+            "peak_block": 96
+          },
+          "scenario_json": {
+            "ns": 5427.03,
+            "fail_ppm": 0,
+            "peak": 10579,
+            "peak_block": 1024
+          },
+          "scenario_log": {
+            "ns": 1572.11,
+            "fail_ppm": 3100,
+            "peak": 62725,
+            "peak_block": 4096
+          },
+          "scenario_audio": {
+            "ns": 1242.18,
+            "fail_ppm": 891,
+            "peak": 64572,
+            "peak_block": 8192
+          },
+          "scenario_task": {
+            "ns": 2362.22,
+            "fail_ppm": 966,
+            "peak": 61080,
+            "peak_block": 2048
+          },
+          "scenario_stream": {
+            "ns": 2970.27,
+            "fail_ppm": 41308,
+            "peak": 62952,
+            "peak_block": 4096
+          },
+          "scenario_mixed": {
+            "ns": 2982.54,
+            "fail_ppm": 11740,
+            "peak": 62722,
+            "peak_block": 2048
+          }
+        },
+        "smoke_pass": 1
+      },
+      "multiheap|65536|0": {
+        "impl": "multiheap",
+        "pool": 65536,
+        "external": 0,
+        "thr_mixed_ns": 3167.79,
+        "thr_ops": 100000,
+        "thr_fail": 0,
+        "thr_corrupt": 0,
+        "fixed": {
+          "16": 3257.87,
+          "32": 3282.5,
+          "64": 3420.36,
+          "128": 3420.46,
+          "256": 3307.87,
+          "1024": 3306.56
+        },
+        "scale": {
+          "8": 3173.53,
+          "16": 3150.26,
+          "32": 3095.46,
+          "64": 3045.46,
+          "128": 3028.46,
+          "256": 2925.46
+        },
+        "lat": {
+          "p50_cyc": 2321.875,
+          "p90_cyc": 3240.625,
+          "p99_cyc": 5003.125,
+          "p999_cyc": 8868.75,
+          "max_cyc": 8868.75
+        },
+        "cap": {
+          "largest": 63488,
+          "largest_pct": 96.8,
+          "fill16": 51776,
+          "fill24": 55464,
+          "fill32": 57536,
+          "fill32_pct": 87.7
+        },
+        "min": {
+          "min_alloc": 1,
+          "bs1": 12,
+          "bs8": 12,
+          "bs16": 16,
+          "bs32": 32,
+          "bs64": 64,
+          "ovh_min": 0,
+          "ovh_max": 11
+        },
+        "stress": {
+          "ops": 375000,
+          "total_ns": 1206510000,
+          "ns": 3217.36,
+          "corrupt": 0,
+          "fail_ppm": 8,
+          "peak": 55220,
+          "pass": 1
+        },
+        "stab": {
+          "w": [
+            96054000,
+            96203000,
+            95876000,
+            96053000,
+            95938000,
+            96377000
+          ],
+          "drift": 1.0,
+          "leak": 0,
+          "w_avail": [
+            64732,
+            64732,
+            64732,
+            64732,
+            64732,
+            64732
+          ]
+        },
+        "frag": {
+          "first_blocks": 465,
+          "first_bytes": 61731,
+          "refill_bytes": 36508,
+          "largest_after_holes": 15872,
+          "largest_pct": 24.2
+        },
+        "scen": {
+          "scenario_proto": {
+            "ns": 6044.4,
+            "fail_ppm": 0,
+            "peak": 1953,
+            "peak_block": 128
+          },
+          "scenario_gui": {
+            "ns": 2823.89,
+            "fail_ppm": 16486,
+            "peak": 62091,
+            "peak_block": 512
+          },
+          "scenario_sensor": {
+            "ns": 6157.39,
+            "fail_ppm": 0,
+            "peak": 730,
+            "peak_block": 96
+          },
+          "scenario_json": {
+            "ns": 6450.45,
+            "fail_ppm": 0,
+            "peak": 10579,
+            "peak_block": 1024
+          },
+          "scenario_log": {
+            "ns": 2186.62,
+            "fail_ppm": 3255,
+            "peak": 62725,
+            "peak_block": 4096
+          },
+          "scenario_audio": {
+            "ns": 1844.37,
+            "fail_ppm": 600,
+            "peak": 64677,
+            "peak_block": 8192
+          },
+          "scenario_task": {
+            "ns": 3046.77,
+            "fail_ppm": 1080,
+            "peak": 60741,
+            "peak_block": 2048
+          },
+          "scenario_stream": {
+            "ns": 3637.35,
+            "fail_ppm": 41620,
+            "peak": 62840,
+            "peak_block": 4096
+          },
+          "scenario_mixed": {
+            "ns": 3712.51,
+            "fail_ppm": 12050,
+            "peak": 62293,
+            "peak_block": 2048
+          }
+        },
+        "smoke_pass": 1
+      },
+      "memsuite|65536|0": {
+        "impl": "memsuite",
+        "pool": 65536,
+        "external": 0,
+        "thr_mixed_ns": 5990.1,
+        "thr_ops": 100000,
+        "thr_fail": 13775,
+        "thr_corrupt": 0,
+        "fixed": {
+          "16": 1370.76,
+          "32": 1351.91,
+          "64": 1409.44,
+          "128": 1444.93,
+          "256": 1697.8,
+          "1024": 0.0
+        },
+        "scale": {
+          "8": 6294.46,
+          "16": 6282.93,
+          "32": 6257.73,
+          "64": 6193.13,
+          "128": 6230.33,
+          "256": 6034.33
+        },
+        "lat": {
+          "p50_cyc": 4262.5,
+          "p90_cyc": 9018.75,
+          "p99_cyc": 14387.5,
+          "p999_cyc": 23790.625,
+          "max_cyc": 23790.625
+        },
+        "cap": {
+          "largest": 4080,
+          "largest_pct": 6.2,
+          "fill16": 13616,
+          "fill24": 11592,
+          "fill32": 15456,
+          "fill32_pct": 23.5
+        },
+        "min": {
+          "min_alloc": 1,
+          "bs1": 16,
+          "bs8": 16,
+          "bs16": 16,
+          "bs32": 32,
+          "bs64": 64,
+          "ovh_min": 0,
+          "ovh_max": 31
+        },
+        "stress": {
+          "ops": 375000,
+          "total_ns": 1990023000,
+          "ns": 5306.728,
+          "corrupt": 0,
+          "fail_ppm": 433925,
+          "peak": 6390,
+          "pass": 1
+        },
+        "stab": {
+          "w": [
+            171621000,
+            170072000,
+            172877000,
+            172373000,
+            170925000,
+            172538000
+          ],
+          "drift": 1.0,
+          "leak": 0,
+          "w_avail": [
+            1120,
+            1120,
+            1120,
+            1120,
+            1120,
+            1120
+          ]
+        },
+        "frag": {
+          "first_blocks": 98,
+          "first_bytes": 12742,
+          "refill_bytes": 10499,
+          "largest_after_holes": 512,
+          "largest_pct": 0.7
+        },
+        "scen": {
+          "scenario_proto": {
+            "ns": 8179.88,
+            "fail_ppm": 0,
+            "peak": 1953,
+            "peak_block": 128
+          },
+          "scenario_gui": {
+            "ns": 13491.36,
+            "fail_ppm": 217303,
+            "peak": 21765,
+            "peak_block": 512
+          },
+          "scenario_sensor": {
+            "ns": 7982.55,
+            "fail_ppm": 0,
+            "peak": 730,
+            "peak_block": 96
+          },
+          "scenario_json": {
+            "ns": 7445.41,
+            "fail_ppm": 307450,
+            "peak": 4698,
+            "peak_block": 1008
+          },
+          "scenario_log": {
+            "ns": 14726.72,
+            "fail_ppm": 12720,
+            "peak": 10810,
+            "peak_block": 991
+          },
+          "scenario_audio": {
+            "ns": 1603.68,
+            "fail_ppm": 1000000,
+            "peak": 0,
+            "peak_block": 0
+          },
+          "scenario_task": {
+            "ns": 9503.49,
+            "fail_ppm": 471580,
+            "peak": 8057,
+            "peak_block": 1008
+          },
+          "scenario_stream": {
+            "ns": 13396.1,
+            "fail_ppm": 152544,
+            "peak": 11866,
+            "peak_block": 1003
+          },
+          "scenario_mixed": {
+            "ns": 11721.77,
+            "fail_ppm": 298760,
+            "peak": 11425,
+            "peak_block": 1007
+          }
+        },
+        "smoke_pass": 0
+      },
+      "seg|65536|0": {
+        "impl": "seg",
+        "pool": 65536,
+        "external": 0,
+        "thr_mixed_ns": 1975.12,
+        "thr_ops": 100000,
+        "thr_fail": 0,
+        "thr_corrupt": 0,
+        "fixed": {
+          "16": 1406.37,
+          "32": 1405.98,
+          "64": 1414.02,
+          "128": 1414.22,
+          "256": 1415.88,
+          "1024": 1408.45
+        },
+        "scale": {
+          "8": 1899.13,
+          "16": 1895.2,
+          "32": 1883.0,
+          "64": 1863.46,
+          "128": 1848.86,
+          "256": 1824.26
+        },
+        "lat": {
+          "p50_cyc": 1540.625,
+          "p90_cyc": 1834.375,
+          "p99_cyc": 3071.875,
+          "p999_cyc": 20431.25,
+          "max_cyc": 20431.25
+        },
+        "cap": {
+          "largest": 64300,
+          "largest_pct": 98.1,
+          "fill16": 32144,
+          "fill24": 38568,
+          "fill32": 42848,
+          "fill32_pct": 65.3
+        },
+        "min": {
+          "min_alloc": 1,
+          "bs1": 12,
+          "bs8": 12,
+          "bs16": 20,
+          "bs32": 36,
+          "bs64": 68,
+          "ovh_min": 0,
+          "ovh_max": 11
+        },
+        "stress": {
+          "ops": 375000,
+          "total_ns": 751292000,
+          "ns": 2003.4453333333333,
+          "corrupt": 0,
+          "fail_ppm": 16,
+          "peak": 58394,
+          "pass": 1
+        },
+        "stab": {
+          "w": [
+            60069000,
+            59922000,
+            59906000,
+            60006000,
+            59895000,
+            59851000
+          ],
+          "drift": 0.99,
+          "leak": 0,
+          "w_avail": [
+            64312,
+            64312,
+            64312,
+            64312,
+            64312,
+            64312
+          ]
+        },
+        "frag": {
+          "first_blocks": 435,
+          "first_bytes": 57458,
+          "refill_bytes": 31576,
+          "largest_after_holes": 15756,
+          "largest_pct": 24.0
+        },
+        "scen": {
+          "scenario_proto": {
+            "ns": 3791.98,
+            "fail_ppm": 0,
+            "peak": 1953,
+            "peak_block": 128
+          },
+          "scenario_gui": {
+            "ns": 1647.75,
+            "fail_ppm": 19033,
+            "peak": 60431,
+            "peak_block": 512
+          },
+          "scenario_sensor": {
+            "ns": 3767.08,
+            "fail_ppm": 0,
+            "peak": 730,
+            "peak_block": 96
+          },
+          "scenario_json": {
+            "ns": 3932.47,
+            "fail_ppm": 0,
+            "peak": 10579,
+            "peak_block": 1024
+          },
+          "scenario_log": {
+            "ns": 1187.87,
+            "fail_ppm": 3310,
+            "peak": 62841,
+            "peak_block": 4096
+          },
+          "scenario_audio": {
+            "ns": 1128.25,
+            "fail_ppm": 950,
+            "peak": 64185,
+            "peak_block": 8192
+          },
+          "scenario_task": {
+            "ns": 2062.02,
+            "fail_ppm": 1400,
+            "peak": 60585,
+            "peak_block": 2048
+          },
+          "scenario_stream": {
+            "ns": 2300.01,
+            "fail_ppm": 40436,
+            "peak": 62523,
+            "peak_block": 4096
+          },
+          "scenario_mixed": {
+            "ns": 2447.3,
+            "fail_ppm": 12695,
+            "peak": 62520,
+            "peak_block": 2048
+          }
+        },
+        "smoke_pass": 1
+      },
+      "chain|65536|0": {
+        "impl": "chain",
+        "pool": 65536,
+        "external": 0,
+        "thr_mixed_ns": 2019.16,
+        "thr_ops": 100000,
+        "thr_fail": 0,
+        "thr_corrupt": 0,
+        "fixed": {
+          "16": 1051.24,
+          "32": 1075.05,
+          "64": 1069.61,
+          "128": 1079.45,
+          "256": 1069.54,
+          "1024": 1080.93
+        },
+        "scale": {
+          "8": 1820.4,
+          "16": 1860.66,
+          "32": 1882.4,
+          "64": 1888.66,
+          "128": 1897.86,
+          "256": 1890.26
+        },
+        "lat": {
+          "p50_cyc": 1415.625,
+          "p90_cyc": 1915.625,
+          "p99_cyc": 3200.0,
+          "p999_cyc": 7631.25,
+          "max_cyc": 7631.25
+        },
+        "cap": {
+          "largest": 65484,
+          "largest_pct": 99.9,
+          "fill16": 32736,
+          "fill24": 39288,
+          "fill32": 43648,
+          "fill32_pct": 66.6
+        },
+        "min": {
+          "min_alloc": 1,
+          "bs1": 20,
+          "bs8": 20,
+          "bs16": 20,
+          "bs32": 36,
+          "bs64": 68,
+          "ovh_min": 0,
+          "ovh_max": 19
+        },
+        "stress": {
+          "ops": 375000,
+          "total_ns": 755256000,
+          "ns": 2014.016,
+          "corrupt": 0,
+          "fail_ppm": 16,
+          "peak": 53709,
+          "pass": 1
+        },
+        "stab": {
+          "w": [
+            61337000,
+            61353000,
+            61126000,
+            61337000,
+            61104000,
+            61346000
+          ],
+          "drift": 1.0,
+          "leak": 0,
+          "w_avail": [
+            65496,
+            65496,
+            65496,
+            65496,
+            65496,
+            65496
+          ]
+        },
+        "frag": {
+          "first_blocks": 444,
+          "first_bytes": 58484,
+          "refill_bytes": 31604,
+          "largest_after_holes": 16236,
+          "largest_pct": 24.7
+        },
+        "scen": {
+          "scenario_proto": {
+            "ns": 3730.19,
+            "fail_ppm": 0,
+            "peak": 1953,
+            "peak_block": 128
+          },
+          "scenario_gui": {
+            "ns": 1654.84,
+            "fail_ppm": 17153,
+            "peak": 61506,
+            "peak_block": 512
+          },
+          "scenario_sensor": {
+            "ns": 3606.76,
+            "fail_ppm": 0,
+            "peak": 730,
+            "peak_block": 96
+          },
+          "scenario_json": {
+            "ns": 3860.13,
+            "fail_ppm": 0,
+            "peak": 10579,
+            "peak_block": 1024
+          },
+          "scenario_log": {
+            "ns": 1212.57,
+            "fail_ppm": 3430,
+            "peak": 64189,
+            "peak_block": 4096
+          },
+          "scenario_audio": {
+            "ns": 1097.68,
+            "fail_ppm": 716,
+            "peak": 65367,
+            "peak_block": 8192
+          },
+          "scenario_task": {
+            "ns": 2083.18,
+            "fail_ppm": 753,
+            "peak": 60867,
+            "peak_block": 2048
+          },
+          "scenario_stream": {
+            "ns": 2409.38,
+            "fail_ppm": 39772,
+            "peak": 63652,
+            "peak_block": 4096
+          },
+          "scenario_mixed": {
+            "ns": 2523.69,
+            "fail_ppm": 10902,
+            "peak": 63347,
+            "peak_block": 2048
+          }
+        },
+        "smoke_pass": 1
+      },
+      "bitmap|65536|0": {
+        "impl": "bitmap",
+        "pool": 65536,
+        "external": 0,
+        "thr_mixed_ns": 1911.6,
+        "thr_ops": 100000,
+        "thr_fail": 0,
+        "thr_corrupt": 0,
+        "fixed": {
+          "16": 948.98,
+          "32": 961.54,
+          "64": 989.37,
+          "128": 1036.04,
+          "256": 1070.89,
+          "1024": 1492.54
+        },
+        "scale": {
+          "8": 1732.2,
+          "16": 1735.13,
+          "32": 1736.53,
+          "64": 1738.0,
+          "128": 1743.4,
+          "256": 1798.6
+        },
+        "lat": {
+          "p50_cyc": 1003.125,
+          "p90_cyc": 1915.625,
+          "p99_cyc": 2581.25,
+          "p999_cyc": 7200.0,
+          "max_cyc": 7200.0
+        },
+        "cap": {
+          "largest": 64496,
+          "largest_pct": 98.4,
+          "fill16": 42992,
+          "fill24": 48360,
+          "fill32": 51584,
+          "fill32_pct": 78.7
+        },
+        "min": {
+          "min_alloc": 1,
+          "bs1": 8,
+          "bs8": 8,
+          "bs16": 16,
+          "bs32": 32,
+          "bs64": 64,
+          "ovh_min": 0,
+          "ovh_max": 7
+        },
+        "stress": {
+          "ops": 375000,
+          "total_ns": 757526000,
+          "ns": 2020.0693333333334,
+          "corrupt": 0,
+          "fail_ppm": 80,
+          "peak": 52464,
+          "pass": 1
+        },
+        "stab": {
+          "w": [
+            58079000,
+            58028000,
+            57899000,
+            58201000,
+            58245000,
+            58191000
+          ],
+          "drift": 1.0,
+          "leak": 0,
+          "w_avail": [
+            64504,
+            64504,
+            64504,
+            64504,
+            64504,
+            64504
+          ]
+        },
+        "frag": {
+          "first_blocks": 450,
+          "first_bytes": 59392,
+          "refill_bytes": 28808,
+          "largest_after_holes": 16192,
+          "largest_pct": 24.7
+        },
+        "scen": {
+          "scenario_proto": {
+            "ns": 3578.81,
+            "fail_ppm": 0,
+            "peak": 1953,
+            "peak_block": 128
+          },
+          "scenario_gui": {
+            "ns": 11561.6,
+            "fail_ppm": 18786,
+            "peak": 60212,
+            "peak_block": 512
+          },
+          "scenario_sensor": {
+            "ns": 3483.79,
+            "fail_ppm": 0,
+            "peak": 730,
+            "peak_block": 96
+          },
+          "scenario_json": {
+            "ns": 3807.89,
+            "fail_ppm": 0,
+            "peak": 10579,
+            "peak_block": 1024
+          },
+          "scenario_log": {
+            "ns": 11135.78,
+            "fail_ppm": 3060,
+            "peak": 62042,
+            "peak_block": 4096
+          },
+          "scenario_audio": {
+            "ns": 2640.8,
+            "fail_ppm": 783,
+            "peak": 64419,
+            "peak_block": 8192
+          },
+          "scenario_task": {
+            "ns": 2452.53,
+            "fail_ppm": 3573,
+            "peak": 59380,
+            "peak_block": 2048
+          },
+          "scenario_stream": {
+            "ns": 9103.42,
+            "fail_ppm": 41484,
+            "peak": 61665,
+            "peak_block": 4096
+          },
+          "scenario_mixed": {
+            "ns": 4807.12,
+            "fail_ppm": 15287,
+            "peak": 61551,
+            "peak_block": 2048
+          }
+        },
+        "smoke_pass": 1
+      },
+      "halfit|65536|0": {
+        "impl": "halfit",
+        "pool": 65536,
+        "external": 0,
+        "thr_mixed_ns": 2180.13,
+        "thr_ops": 100000,
+        "thr_fail": 240,
+        "thr_corrupt": 0,
+        "fixed": {
+          "16": 1006.1,
+          "32": 1011.35,
+          "64": 1011.87,
+          "128": 1011.8,
+          "256": 1011.65,
+          "1024": 0.0
+        },
+        "scale": {
+          "8": 1744.0,
+          "16": 1712.8,
+          "32": 1680.53,
+          "64": 1628.93,
+          "128": 1594.2,
+          "256": 1585.8
+        },
+        "lat": {
+          "p50_cyc": 1065.625,
+          "p90_cyc": 1409.375,
+          "p99_cyc": 2050.0,
+          "p999_cyc": 13093.75,
+          "max_cyc": 13093.75
+        },
+        "cap": {
+          "largest": 32760,
+          "largest_pct": 49.9,
+          "fill16": 32672,
+          "fill24": 49008,
+          "fill32": 32672,
+          "fill32_pct": 49.8
+        },
+        "min": {
+          "min_alloc": 1,
+          "bs1": 8,
+          "bs8": 8,
+          "bs16": 24,
+          "bs32": 56,
+          "bs64": 120,
+          "ovh_min": 0,
+          "ovh_max": 63
+        },
+        "stress": {
+          "ops": 375000,
+          "total_ns": 636919000,
+          "ns": 1698.4506666666666,
+          "corrupt": 0,
+          "fail_ppm": 1112632,
+          "peak": 1630,
+          "pass": 1
+        },
+        "stab": {
+          "w": [
+            50382000,
+            50357000,
+            50532000,
+            50409000,
+            50405000,
+            50371000
+          ],
+          "drift": 0.99,
+          "leak": 0,
+          "w_avail": [
+            1848,
+            1848,
+            1848,
+            1848,
+            1848,
+            1848
+          ]
+        },
+        "frag": {
+          "first_blocks": 10,
+          "first_bytes": 1260,
+          "refill_bytes": 641,
+          "largest_after_holes": 248,
+          "largest_pct": 0.3
+        },
+        "scen": {
+          "scenario_proto": {
+            "ns": 3308.31,
+            "fail_ppm": 104940,
+            "peak": 1253,
+            "peak_block": 128
+          },
+          "scenario_gui": {
+            "ns": 1419.14,
+            "fail_ppm": 850970,
+            "peak": 1571,
+            "peak_block": 487
+          },
+          "scenario_sensor": {
+            "ns": 3412.83,
+            "fail_ppm": 0,
+            "peak": 730,
+            "peak_block": 96
+          },
+          "scenario_json": {
+            "ns": 2562.5,
+            "fail_ppm": 506420,
+            "peak": 1721,
+            "peak_block": 1016
+          },
+          "scenario_log": {
+            "ns": 1617.96,
+            "fail_ppm": 825585,
+            "peak": 1674,
+            "peak_block": 991
+          },
+          "scenario_audio": {
+            "ns": 1192.69,
+            "fail_ppm": 1000000,
+            "peak": 0,
+            "peak_block": 0
+          },
+          "scenario_task": {
+            "ns": 1238.82,
+            "fail_ppm": 915540,
+            "peak": 1510,
+            "peak_block": 1016
+          },
+          "scenario_stream": {
+            "ns": 1659.28,
+            "fail_ppm": 729032,
+            "peak": 1653,
+            "peak_block": 998
+          },
+          "scenario_mixed": {
+            "ns": 1522.62,
+            "fail_ppm": 724307,
+            "peak": 1633,
+            "peak_block": 992
+          }
+        },
+        "smoke_pass": 1
+      }
+    }
+  },
+  "stm32_fresh_sources": {
+    "a": {
+      "platform": "STM32F407VET6",
+      "compiler": "arm-none-eabi-gcc 14.2.1 20241119",
+      "pool": 65536,
+      "cycles_per_ns_x1000": 168,
+      "scale_pct": 25,
+      "sysclk_mhz": 168,
+      "impls": [
+        "tlsf_v2",
+        "tlsf_v1",
+        "tlsf_of",
+        "multiheap",
+        "memsuite",
+        "seg",
+        "chain",
+        "bitmap"
+      ],
+      "result_records": 232
+    },
+    "b": {
+      "impls": [
+        "halfit",
+        "rtthread",
+        "rtthread_of",
+        "buddy",
+        "libc",
+        "fr5"
+      ],
+      "result_records": 174
+    }
+  },
+  "fresh_s31": {
+    "tlsf_v2|65536|0": {
+      "impl": "tlsf_v2",
+      "pool": 65536,
+      "external": 0,
+      "thr_mixed_ns": 1788.39,
+      "thr_ops": 100000,
+      "thr_fail": 0,
+      "thr_corrupt": 0,
+      "fixed": {
+        "16": 979.96,
+        "32": 982.33,
+        "64": 975.83,
+        "128": 976.31,
+        "256": 973.64,
+        "1024": 971.48
+      },
+      "scale": {
+        "8": 1692.33,
+        "16": 1691.93,
+        "32": 1683.93,
+        "64": 1671.06,
+        "128": 1657.46,
+        "256": 1636.8
+      },
+      "lat": {
+        "p50_cyc": 1353.125,
+        "p90_cyc": 1643.75,
+        "p99_cyc": 2715.625,
+        "p999_cyc": 7503.125,
+        "max_cyc": 7503.125
+      },
+      "cap": {
+        "largest": 63480,
+        "largest_pct": 96.8,
+        "fill16": 43680,
+        "fill24": 49128,
+        "fill32": 52416,
+        "fill32_pct": 79.9
+      },
+      "min": {
+        "min_alloc": 1,
+        "bs1": 8,
+        "bs8": 8,
+        "bs16": 16,
+        "bs32": 32,
+        "bs64": 64,
+        "ovh_min": 0,
+        "ovh_max": 7
+      },
+      "stress": {
+        "ops": 375000,
+        "total_ns": 691786000,
+        "ns": 1844.7626666666667,
+        "corrupt": 0,
+        "fail_ppm": 48,
+        "peak": 57726,
+        "pass": 1
+      },
+      "stab": {
+        "w": [
+          54385000,
+          54345000,
+          54131000,
+          54529000,
+          54242000,
+          54328000
+        ],
+        "drift": 0.99,
+        "leak": 0,
+        "w_avail": [
+          65520,
+          65520,
+          65520,
+          65520,
+          65520,
+          65520
+        ]
+      },
+      "frag": {
+        "first_blocks": 456,
+        "first_bytes": 60253,
+        "refill_bytes": 34090,
+        "largest_after_holes": 16376,
+        "largest_pct": 24.9
+      },
+      "scen": {
+        "scenario_proto": {
+          "ns": 3432.87,
+          "fail_ppm": 0,
+          "peak": 1953,
+          "peak_block": 128
+        },
+        "scenario_gui": {
+          "ns": 1433.04,
+          "fail_ppm": 14553,
+          "peak": 62412,
+          "peak_block": 512
+        },
+        "scenario_sensor": {
+          "ns": 3403.86,
+          "fail_ppm": 0,
+          "peak": 730,
+          "peak_block": 96
+        },
+        "scenario_json": {
+          "ns": 3571.92,
+          "fail_ppm": 0,
+          "peak": 10579,
+          "peak_block": 1024
+        },
+        "scenario_log": {
+          "ns": 1031.57,
+          "fail_ppm": 3745,
+          "peak": 64203,
+          "peak_block": 4096
+        },
+        "scenario_audio": {
+          "ns": 915.82,
+          "fail_ppm": 350,
+          "peak": 65442,
+          "peak_block": 8192
+        },
+        "scenario_task": {
+          "ns": 1947.7,
+          "fail_ppm": 773,
+          "peak": 60885,
+          "peak_block": 2048
+        },
+        "scenario_stream": {
+          "ns": 2238.35,
+          "fail_ppm": 40864,
+          "peak": 63708,
+          "peak_block": 4096
+        },
+        "scenario_mixed": {
+          "ns": 2342.17,
+          "fail_ppm": 10445,
+          "peak": 63036,
+          "peak_block": 2048
+        }
+      },
+      "smoke_pass": 1
+    },
+    "tlsf_of|65536|0": {
+      "impl": "tlsf_of",
+      "pool": 65536,
+      "external": 0,
+      "thr_mixed_ns": 2631.06,
+      "thr_ops": 100000,
+      "thr_fail": 0,
+      "thr_corrupt": 0,
+      "fixed": {
+        "16": 2246.57,
+        "32": 2256.31,
+        "64": 2401.03,
+        "128": 2443.0,
+        "256": 2365.45,
+        "1024": 2365.05
+      },
+      "scale": {
+        "8": 2629.46,
+        "16": 2607.2,
+        "32": 2555.93,
+        "64": 2500.6,
+        "128": 2489.0,
+        "256": 2390.8
+      },
+      "lat": {
+        "p50_cyc": 1853.125,
+        "p90_cyc": 2753.125,
+        "p99_cyc": 4212.5,
+        "p999_cyc": 8240.625,
+        "max_cyc": 8240.625
+      },
+      "cap": {
+        "largest": 63488,
+        "largest_pct": 96.8,
+        "fill16": 51744,
+        "fill24": 55440,
+        "fill32": 57472,
+        "fill32_pct": 87.6
+      },
+      "min": {
+        "min_alloc": 1,
+        "bs1": 12,
+        "bs8": 12,
+        "bs16": 16,
+        "bs32": 32,
+        "bs64": 64,
+        "ovh_min": 0,
+        "ovh_max": 11
+      },
+      "stress": {
+        "ops": 375000,
+        "total_ns": 1003464000,
+        "ns": 2675.904,
+        "corrupt": 0,
+        "fail_ppm": 10,
+        "peak": 58394,
+        "pass": 1
+      },
+      "stab": {
+        "w": [
+          79774000,
+          79846000,
+          79715000,
+          79786000,
+          79710000,
+          79872000
+        ],
+        "drift": 1.0,
+        "leak": 0,
+        "w_avail": [
+          64676,
+          64676,
+          64676,
+          64676,
+          64676,
+          64676
+        ]
+      },
+      "frag": {
+        "first_blocks": 464,
+        "first_bytes": 61641,
+        "refill_bytes": 36446,
+        "largest_after_holes": 15872,
+        "largest_pct": 24.2
+      },
+      "scen": {
+        "scenario_proto": {
+          "ns": 5045.74,
+          "fail_ppm": 0,
+          "peak": 1953,
+          "peak_block": 128
+        },
+        "scenario_gui": {
+          "ns": 2141.75,
+          "fail_ppm": 16603,
+          "peak": 62174,
+          "peak_block": 512
+        },
+        "scenario_sensor": {
+          "ns": 5132.71,
+          "fail_ppm": 0,
+          "peak": 730,
+          "peak_block": 96
+        },
+        "scenario_json": {
+          "ns": 5427.08,
+          "fail_ppm": 0,
+          "peak": 10579,
+          "peak_block": 1024
+        },
+        "scenario_log": {
+          "ns": 1572.23,
+          "fail_ppm": 3100,
+          "peak": 62725,
+          "peak_block": 4096
+        },
+        "scenario_audio": {
+          "ns": 1242.08,
+          "fail_ppm": 891,
+          "peak": 64572,
+          "peak_block": 8192
+        },
+        "scenario_task": {
+          "ns": 2363.83,
+          "fail_ppm": 966,
+          "peak": 61080,
+          "peak_block": 2048
+        },
+        "scenario_stream": {
+          "ns": 2970.05,
+          "fail_ppm": 41308,
+          "peak": 62952,
+          "peak_block": 4096
+        },
+        "scenario_mixed": {
+          "ns": 2982.99,
+          "fail_ppm": 11740,
+          "peak": 62722,
+          "peak_block": 2048
+        }
+      },
+      "smoke_pass": 1
+    },
+    "multiheap|65536|0": {
+      "impl": "multiheap",
+      "pool": 65536,
+      "external": 0,
+      "thr_mixed_ns": 3172.34,
+      "thr_ops": 100000,
+      "thr_fail": 0,
+      "thr_corrupt": 0,
+      "fixed": {
+        "16": 3262.1,
+        "32": 3293.54,
+        "64": 3428.08,
+        "128": 3418.35,
+        "256": 3313.88,
+        "1024": 3306.43
+      },
+      "scale": {
+        "8": 3175.13,
+        "16": 3146.06,
+        "32": 3091.66,
+        "64": 3037.6,
+        "128": 3023.46,
+        "256": 2922.73
+      },
+      "lat": {
+        "p50_cyc": 2312.5,
+        "p90_cyc": 3231.25,
+        "p99_cyc": 5000.0,
+        "p999_cyc": 9168.75,
+        "max_cyc": 9168.75
+      },
+      "cap": {
+        "largest": 63488,
+        "largest_pct": 96.8,
+        "fill16": 51776,
+        "fill24": 55464,
+        "fill32": 57536,
+        "fill32_pct": 87.7
+      },
+      "min": {
+        "min_alloc": 1,
+        "bs1": 12,
+        "bs8": 12,
+        "bs16": 16,
+        "bs32": 32,
+        "bs64": 64,
+        "ovh_min": 0,
+        "ovh_max": 11
+      },
+      "stress": {
+        "ops": 375000,
+        "total_ns": 1205839000,
+        "ns": 3215.5706666666665,
+        "corrupt": 0,
+        "fail_ppm": 8,
+        "peak": 55220,
+        "pass": 1
+      },
+      "stab": {
+        "w": [
+          96177000,
+          96336000,
+          96129000,
+          96263000,
+          95880000,
+          96316000
+        ],
+        "drift": 1.0,
+        "leak": 0,
+        "w_avail": [
+          64732,
+          64732,
+          64732,
+          64732,
+          64732,
+          64732
+        ]
+      },
+      "frag": {
+        "first_blocks": 465,
+        "first_bytes": 61731,
+        "refill_bytes": 36508,
+        "largest_after_holes": 15872,
+        "largest_pct": 24.2
+      },
+      "scen": {
+        "scenario_proto": {
+          "ns": 6045.17,
+          "fail_ppm": 0,
+          "peak": 1953,
+          "peak_block": 128
+        },
+        "scenario_gui": {
+          "ns": 2813.58,
+          "fail_ppm": 16486,
+          "peak": 62091,
+          "peak_block": 512
+        },
+        "scenario_sensor": {
+          "ns": 6156.5,
+          "fail_ppm": 0,
+          "peak": 730,
+          "peak_block": 96
+        },
+        "scenario_json": {
+          "ns": 6458.0,
+          "fail_ppm": 0,
+          "peak": 10579,
+          "peak_block": 1024
+        },
+        "scenario_log": {
+          "ns": 2181.74,
+          "fail_ppm": 3255,
+          "peak": 62725,
+          "peak_block": 4096
+        },
+        "scenario_audio": {
+          "ns": 1845.54,
+          "fail_ppm": 600,
+          "peak": 64677,
+          "peak_block": 8192
+        },
+        "scenario_task": {
+          "ns": 3041.83,
+          "fail_ppm": 1080,
+          "peak": 60741,
+          "peak_block": 2048
+        },
+        "scenario_stream": {
+          "ns": 3640.91,
+          "fail_ppm": 41620,
+          "peak": 62840,
+          "peak_block": 4096
+        },
+        "scenario_mixed": {
+          "ns": 3701.58,
+          "fail_ppm": 12050,
+          "peak": 62293,
+          "peak_block": 2048
+        }
+      },
+      "smoke_pass": 1
+    },
+    "memsuite|65536|0": {
+      "impl": "memsuite",
+      "pool": 65536,
+      "external": 0,
+      "thr_mixed_ns": 5978.67,
+      "thr_ops": 100000,
+      "thr_fail": 27550,
+      "thr_corrupt": 0,
+      "fixed": {
+        "16": 1374.81,
+        "32": 1341.18,
+        "64": 1405.72,
+        "128": 1429.26,
+        "256": 1698.27,
+        "1024": 0.0
+      },
+      "scale": {
+        "8": 6301.53,
+        "16": 6281.33,
+        "32": 6256.66,
+        "64": 6203.66,
+        "128": 6228.2,
+        "256": 6030.66
+      },
+      "lat": {
+        "p50_cyc": 4265.625,
+        "p90_cyc": 9018.75,
+        "p99_cyc": 14400.0,
+        "p999_cyc": 23809.375,
+        "max_cyc": 23809.375
+      },
+      "cap": {
+        "largest": 4080,
+        "largest_pct": 6.2,
+        "fill16": 13616,
+        "fill24": 11592,
+        "fill32": 15456,
+        "fill32_pct": 23.5
+      },
+      "min": {
+        "min_alloc": 1,
+        "bs1": 16,
+        "bs8": 16,
+        "bs16": 16,
+        "bs32": 32,
+        "bs64": 64,
+        "ovh_min": 0,
+        "ovh_max": 31
+      },
+      "stress": {
+        "ops": 375000,
+        "total_ns": 1989349000,
+        "ns": 5304.930666666667,
+        "corrupt": 0,
+        "fail_ppm": 216962,
+        "peak": 6390,
+        "pass": 1
+      },
+      "stab": {
+        "w": [
+          171642000,
+          170105000,
+          172640000,
+          172239000,
+          170819000,
+          172328000
+        ],
+        "drift": 1.0,
+        "leak": 0,
+        "w_avail": [
+          1120,
+          1120,
+          1120,
+          1120,
+          1120,
+          1120
+        ]
+      },
+      "frag": {
+        "first_blocks": 98,
+        "first_bytes": 12742,
+        "refill_bytes": 10499,
+        "largest_after_holes": 512,
+        "largest_pct": 0.7
+      },
+      "scen": {
+        "scenario_proto": {
+          "ns": 8184.12,
+          "fail_ppm": 0,
+          "peak": 1953,
+          "peak_block": 128
+        },
+        "scenario_gui": {
+          "ns": 13482.05,
+          "fail_ppm": 217303,
+          "peak": 21765,
+          "peak_block": 512
+        },
+        "scenario_sensor": {
+          "ns": 7985.91,
+          "fail_ppm": 0,
+          "peak": 730,
+          "peak_block": 96
+        },
+        "scenario_json": {
+          "ns": 7443.87,
+          "fail_ppm": 307450,
+          "peak": 4698,
+          "peak_block": 1008
+        },
+        "scenario_log": {
+          "ns": 14717.41,
+          "fail_ppm": 12720,
+          "peak": 10810,
+          "peak_block": 991
+        },
+        "scenario_audio": {
+          "ns": 1596.02,
+          "fail_ppm": 1000000,
+          "peak": 0,
+          "peak_block": 0
+        },
+        "scenario_task": {
+          "ns": 9500.4,
+          "fail_ppm": 471580,
+          "peak": 8057,
+          "peak_block": 1008
+        },
+        "scenario_stream": {
+          "ns": 13389.64,
+          "fail_ppm": 152544,
+          "peak": 11866,
+          "peak_block": 1003
+        },
+        "scenario_mixed": {
+          "ns": 11725.05,
+          "fail_ppm": 298760,
+          "peak": 11425,
+          "peak_block": 1007
+        }
+      },
+      "smoke_pass": 0
+    },
+    "seg|65536|0": {
+      "impl": "seg",
+      "pool": 65536,
+      "external": 0,
+      "thr_mixed_ns": 1980.97,
+      "thr_ops": 100000,
+      "thr_fail": 0,
+      "thr_corrupt": 0,
+      "fixed": {
+        "16": 1407.71,
+        "32": 1414.86,
+        "64": 1415.45,
+        "128": 1412.6,
+        "256": 1415.82,
+        "1024": 1405.36
+      },
+      "scale": {
+        "8": 1910.73,
+        "16": 1908.86,
+        "32": 1893.33,
+        "64": 1876.0,
+        "128": 1859.13,
+        "256": 1837.86
+      },
+      "lat": {
+        "p50_cyc": 1537.5,
+        "p90_cyc": 1831.25,
+        "p99_cyc": 3040.625,
+        "p999_cyc": 20421.875,
+        "max_cyc": 20421.875
+      },
+      "cap": {
+        "largest": 64300,
+        "largest_pct": 98.1,
+        "fill16": 32144,
+        "fill24": 38568,
+        "fill32": 42848,
+        "fill32_pct": 65.3
+      },
+      "min": {
+        "min_alloc": 1,
+        "bs1": 12,
+        "bs8": 12,
+        "bs16": 20,
+        "bs32": 36,
+        "bs64": 68,
+        "ovh_min": 0,
+        "ovh_max": 11
+      },
+      "stress": {
+        "ops": 375000,
+        "total_ns": 751825000,
+        "ns": 2004.8666666666666,
+        "corrupt": 0,
+        "fail_ppm": 16,
+        "peak": 58394,
+        "pass": 1
+      },
+      "stab": {
+        "w": [
+          59998000,
+          59856000,
+          59846000,
+          60041000,
+          59983000,
+          60068000
+        ],
+        "drift": 1.0,
+        "leak": 0,
+        "w_avail": [
+          64312,
+          64312,
+          64312,
+          64312,
+          64312,
+          64312
+        ]
+      },
+      "frag": {
+        "first_blocks": 435,
+        "first_bytes": 57458,
+        "refill_bytes": 31576,
+        "largest_after_holes": 15756,
+        "largest_pct": 24.0
+      },
+      "scen": {
+        "scenario_proto": {
+          "ns": 3792.57,
+          "fail_ppm": 0,
+          "peak": 1953,
+          "peak_block": 128
+        },
+        "scenario_gui": {
+          "ns": 1647.53,
+          "fail_ppm": 19033,
+          "peak": 60431,
+          "peak_block": 512
+        },
+        "scenario_sensor": {
+          "ns": 3764.5,
+          "fail_ppm": 0,
+          "peak": 730,
+          "peak_block": 96
+        },
+        "scenario_json": {
+          "ns": 3932.3,
+          "fail_ppm": 0,
+          "peak": 10579,
+          "peak_block": 1024
+        },
+        "scenario_log": {
+          "ns": 1186.95,
+          "fail_ppm": 3310,
+          "peak": 62841,
+          "peak_block": 4096
+        },
+        "scenario_audio": {
+          "ns": 1128.31,
+          "fail_ppm": 950,
+          "peak": 64185,
+          "peak_block": 8192
+        },
+        "scenario_task": {
+          "ns": 2061.36,
+          "fail_ppm": 1400,
+          "peak": 60585,
+          "peak_block": 2048
+        },
+        "scenario_stream": {
+          "ns": 2300.2,
+          "fail_ppm": 40436,
+          "peak": 62523,
+          "peak_block": 4096
+        },
+        "scenario_mixed": {
+          "ns": 2446.47,
+          "fail_ppm": 12695,
+          "peak": 62520,
+          "peak_block": 2048
+        }
+      },
+      "smoke_pass": 1
+    },
+    "chain|65536|0": {
+      "impl": "chain",
+      "pool": 65536,
+      "external": 0,
+      "thr_mixed_ns": 2019.54,
+      "thr_ops": 100000,
+      "thr_fail": 0,
+      "thr_corrupt": 0,
+      "fixed": {
+        "16": 1074.63,
+        "32": 1064.52,
+        "64": 1070.5,
+        "128": 1065.67,
+        "256": 1071.78,
+        "1024": 1076.28
+      },
+      "scale": {
+        "8": 1816.8,
+        "16": 1856.0,
+        "32": 1883.26,
+        "64": 1888.6,
+        "128": 1892.8,
+        "256": 1885.13
+      },
+      "lat": {
+        "p50_cyc": 1434.375,
+        "p90_cyc": 1921.875,
+        "p99_cyc": 3203.125,
+        "p999_cyc": 7100.0,
+        "max_cyc": 7100.0
+      },
+      "cap": {
+        "largest": 65484,
+        "largest_pct": 99.9,
+        "fill16": 32736,
+        "fill24": 39288,
+        "fill32": 43648,
+        "fill32_pct": 66.6
+      },
+      "min": {
+        "min_alloc": 1,
+        "bs1": 20,
+        "bs8": 20,
+        "bs16": 20,
+        "bs32": 36,
+        "bs64": 68,
+        "ovh_min": 0,
+        "ovh_max": 19
+      },
+      "stress": {
+        "ops": 375000,
+        "total_ns": 757392000,
+        "ns": 2019.712,
+        "corrupt": 0,
+        "fail_ppm": 10,
+        "peak": 53709,
+        "pass": 1
+      },
+      "stab": {
+        "w": [
+          61365000,
+          61363000,
+          61144000,
+          61343000,
+          61318000,
+          61492000
+        ],
+        "drift": 1.0,
+        "leak": 0,
+        "w_avail": [
+          65496,
+          65496,
+          65496,
+          65496,
+          65496,
+          65496
+        ]
+      },
+      "frag": {
+        "first_blocks": 444,
+        "first_bytes": 58484,
+        "refill_bytes": 31604,
+        "largest_after_holes": 16236,
+        "largest_pct": 24.7
+      },
+      "scen": {
+        "scenario_proto": {
+          "ns": 3732.33,
+          "fail_ppm": 0,
+          "peak": 1953,
+          "peak_block": 128
+        },
+        "scenario_gui": {
+          "ns": 1654.79,
+          "fail_ppm": 17153,
+          "peak": 61506,
+          "peak_block": 512
+        },
+        "scenario_sensor": {
+          "ns": 3608.03,
+          "fail_ppm": 0,
+          "peak": 730,
+          "peak_block": 96
+        },
+        "scenario_json": {
+          "ns": 3860.19,
+          "fail_ppm": 0,
+          "peak": 10579,
+          "peak_block": 1024
+        },
+        "scenario_log": {
+          "ns": 1212.56,
+          "fail_ppm": 3430,
+          "peak": 64189,
+          "peak_block": 4096
+        },
+        "scenario_audio": {
+          "ns": 1097.85,
+          "fail_ppm": 716,
+          "peak": 65367,
+          "peak_block": 8192
+        },
+        "scenario_task": {
+          "ns": 2082.82,
+          "fail_ppm": 753,
+          "peak": 60867,
+          "peak_block": 2048
+        },
+        "scenario_stream": {
+          "ns": 2409.78,
+          "fail_ppm": 39772,
+          "peak": 63652,
+          "peak_block": 4096
+        },
+        "scenario_mixed": {
+          "ns": 2523.62,
+          "fail_ppm": 10902,
+          "peak": 63347,
+          "peak_block": 2048
+        }
+      },
+      "smoke_pass": 1
+    },
+    "bitmap|65536|0": {
+      "impl": "bitmap",
+      "pool": 65536,
+      "external": 0,
+      "thr_mixed_ns": 1911.94,
+      "thr_ops": 100000,
+      "thr_fail": 0,
+      "thr_corrupt": 0,
+      "fixed": {
+        "16": 949.96,
+        "32": 962.16,
+        "64": 989.2,
+        "128": 1033.86,
+        "256": 1043.26,
+        "1024": 1492.2
+      },
+      "scale": {
+        "8": 1738.2,
+        "16": 1738.93,
+        "32": 1740.93,
+        "64": 1738.8,
+        "128": 1744.66,
+        "256": 1800.06
+      },
+      "lat": {
+        "p50_cyc": 1000.0,
+        "p90_cyc": 1912.5,
+        "p99_cyc": 2559.375,
+        "p999_cyc": 6850.0,
+        "max_cyc": 6850.0
+      },
+      "cap": {
+        "largest": 64496,
+        "largest_pct": 98.4,
+        "fill16": 42992,
+        "fill24": 48360,
+        "fill32": 51584,
+        "fill32_pct": 78.7
+      },
+      "min": {
+        "min_alloc": 1,
+        "bs1": 8,
+        "bs8": 8,
+        "bs16": 16,
+        "bs32": 32,
+        "bs64": 64,
+        "ovh_min": 0,
+        "ovh_max": 7
+      },
+      "stress": {
+        "ops": 375000,
+        "total_ns": 758457000,
+        "ns": 2022.552,
+        "corrupt": 0,
+        "fail_ppm": 120,
+        "peak": 52464,
+        "pass": 1
+      },
+      "stab": {
+        "w": [
+          58100000,
+          58054000,
+          57933000,
+          58229000,
+          58259000,
+          58249000
+        ],
+        "drift": 1.0,
+        "leak": 0,
+        "w_avail": [
+          64504,
+          64504,
+          64504,
+          64504,
+          64504,
+          64504
+        ]
+      },
+      "frag": {
+        "first_blocks": 450,
+        "first_bytes": 59392,
+        "refill_bytes": 28808,
+        "largest_after_holes": 16192,
+        "largest_pct": 24.7
+      },
+      "scen": {
+        "scenario_proto": {
+          "ns": 3582.53,
+          "fail_ppm": 0,
+          "peak": 1953,
+          "peak_block": 128
+        },
+        "scenario_gui": {
+          "ns": 11561.1,
+          "fail_ppm": 18786,
+          "peak": 60212,
+          "peak_block": 512
+        },
+        "scenario_sensor": {
+          "ns": 3481.7,
+          "fail_ppm": 0,
+          "peak": 730,
+          "peak_block": 96
+        },
+        "scenario_json": {
+          "ns": 3806.8,
+          "fail_ppm": 0,
+          "peak": 10579,
+          "peak_block": 1024
+        },
+        "scenario_log": {
+          "ns": 11095.7,
+          "fail_ppm": 3060,
+          "peak": 62042,
+          "peak_block": 4096
+        },
+        "scenario_audio": {
+          "ns": 2631.75,
+          "fail_ppm": 783,
+          "peak": 64419,
+          "peak_block": 8192
+        },
+        "scenario_task": {
+          "ns": 2450.8,
+          "fail_ppm": 3573,
+          "peak": 59380,
+          "peak_block": 2048
+        },
+        "scenario_stream": {
+          "ns": 9102.74,
+          "fail_ppm": 41484,
+          "peak": 61665,
+          "peak_block": 4096
+        },
+        "scenario_mixed": {
+          "ns": 4808.61,
+          "fail_ppm": 15287,
+          "peak": 61551,
+          "peak_block": 2048
+        }
+      },
+      "smoke_pass": 1
+    },
+    "halfit|65536|0": {
+      "impl": "halfit",
+      "pool": 65536,
+      "external": 0,
+      "thr_mixed_ns": 2179.56,
+      "thr_ops": 100000,
+      "thr_fail": 160,
+      "thr_corrupt": 0,
+      "fixed": {
+        "16": 1002.99,
+        "32": 1009.83,
+        "64": 1010.31,
+        "128": 1012.11,
+        "256": 1011.91,
+        "1024": 0.0
+      },
+      "scale": {
+        "8": 1742.6,
+        "16": 1709.33,
+        "32": 1679.0,
+        "64": 1631.4,
+        "128": 1599.73,
+        "256": 1585.4
+      },
+      "lat": {
+        "p50_cyc": 1062.5,
+        "p90_cyc": 1412.5,
+        "p99_cyc": 2050.0,
+        "p999_cyc": 13012.5,
+        "max_cyc": 13012.5
+      },
+      "cap": {
+        "largest": 32760,
+        "largest_pct": 49.9,
+        "fill16": 32672,
+        "fill24": 49008,
+        "fill32": 32672,
+        "fill32_pct": 49.8
+      },
+      "min": {
+        "min_alloc": 1,
+        "bs1": 8,
+        "bs8": 8,
+        "bs16": 24,
+        "bs32": 56,
+        "bs64": 120,
+        "ovh_min": 0,
+        "ovh_max": 63
+      },
+      "stress": {
+        "ops": 375000,
+        "total_ns": 636470000,
+        "ns": 1697.2533333333333,
+        "corrupt": 0,
+        "fail_ppm": 1112632,
+        "peak": 1630,
+        "pass": 1
+      },
+      "stab": {
+        "w": [
+          50207000,
+          50460000,
+          50535000,
+          50427000,
+          50479000,
+          50434000
+        ],
+        "drift": 1.0,
+        "leak": 0,
+        "w_avail": [
+          1848,
+          1848,
+          1848,
+          1848,
+          1848,
+          1848
+        ]
+      },
+      "frag": {
+        "first_blocks": 10,
+        "first_bytes": 1260,
+        "refill_bytes": 641,
+        "largest_after_holes": 248,
+        "largest_pct": 0.3
+      },
+      "scen": {
+        "scenario_proto": {
+          "ns": 3307.59,
+          "fail_ppm": 104940,
+          "peak": 1253,
+          "peak_block": 128
+        },
+        "scenario_gui": {
+          "ns": 1419.27,
+          "fail_ppm": 850970,
+          "peak": 1571,
+          "peak_block": 487
+        },
+        "scenario_sensor": {
+          "ns": 3414.22,
+          "fail_ppm": 0,
+          "peak": 730,
+          "peak_block": 96
+        },
+        "scenario_json": {
+          "ns": 2562.69,
+          "fail_ppm": 506420,
+          "peak": 1721,
+          "peak_block": 1016
+        },
+        "scenario_log": {
+          "ns": 1617.0,
+          "fail_ppm": 825585,
+          "peak": 1674,
+          "peak_block": 991
+        },
+        "scenario_audio": {
+          "ns": 1202.4,
+          "fail_ppm": 1000000,
+          "peak": 0,
+          "peak_block": 0
+        },
+        "scenario_task": {
+          "ns": 1238.57,
+          "fail_ppm": 915540,
+          "peak": 1510,
+          "peak_block": 1016
+        },
+        "scenario_stream": {
+          "ns": 1658.52,
+          "fail_ppm": 729032,
+          "peak": 1653,
+          "peak_block": 998
+        },
+        "scenario_mixed": {
+          "ns": 1523.87,
+          "fail_ppm": 724307,
+          "peak": 1633,
+          "peak_block": 992
+        }
+      },
+      "smoke_pass": 1
+    },
+    "rtthread|65536|0": {
+      "impl": "rtthread",
+      "pool": 65536,
+      "external": 0,
+      "thr_mixed_ns": 1864.82,
+      "thr_ops": 100000,
+      "thr_fail": 0,
+      "thr_corrupt": 0,
+      "fixed": {
+        "16": 883.39,
+        "32": 880.33,
+        "64": 879.13,
+        "128": 883.08,
+        "256": 883.8,
+        "1024": 881.81
+      },
+      "scale": {
+        "8": 1448.33,
+        "16": 1513.6,
+        "32": 1620.06,
+        "64": 1843.86,
+        "128": 2272.6,
+        "256": 3086.2
+      },
+      "lat": {
+        "p50_cyc": 1340.625,
+        "p90_cyc": 3993.75,
+        "p99_cyc": 5021.875,
+        "p999_cyc": 9106.25,
+        "max_cyc": 9106.25
+      },
+      "cap": {
+        "largest": 65524,
+        "largest_pct": 99.9,
+        "fill16": 37440,
+        "fill24": 43680,
+        "fill32": 47648,
+        "fill32_pct": 72.7
+      },
+      "min": {
+        "min_alloc": 1,
+        "bs1": 0,
+        "bs8": 0,
+        "bs16": 0,
+        "bs32": 0,
+        "bs64": 0,
+        "ovh_min": -1,
+        "ovh_max": 0
+      },
+      "stress": {
+        "ops": 375000,
+        "total_ns": 657063000,
+        "ns": 1752.168,
+        "corrupt": 0,
+        "fail_ppm": 5,
+        "peak": 58394,
+        "pass": 1
+      },
+      "stab": {
+        "w": [
+          56919000,
+          57032000,
+          56443000,
+          56483000,
+          56758000,
+          56849000
+        ],
+        "drift": 0.99,
+        "leak": 0,
+        "w_avail": [
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536
+        ]
+      },
+      "frag": {
+        "first_blocks": 450,
+        "first_bytes": 59392,
+        "refill_bytes": 32191,
+        "largest_after_holes": 16408,
+        "largest_pct": 25.0
+      },
+      "scen": {
+        "scenario_proto": {
+          "ns": 3250.52,
+          "fail_ppm": 0,
+          "peak": 1953,
+          "peak_block": 128
+        },
+        "scenario_gui": {
+          "ns": 4070.61,
+          "fail_ppm": 17806,
+          "peak": 61207,
+          "peak_block": 512
+        },
+        "scenario_sensor": {
+          "ns": 2967.72,
+          "fail_ppm": 0,
+          "peak": 730,
+          "peak_block": 96
+        },
+        "scenario_json": {
+          "ns": 3180.17,
+          "fail_ppm": 0,
+          "peak": 10579,
+          "peak_block": 1024
+        },
+        "scenario_log": {
+          "ns": 2527.5,
+          "fail_ppm": 3280,
+          "peak": 63859,
+          "peak_block": 4096
+        },
+        "scenario_audio": {
+          "ns": 986.65,
+          "fail_ppm": 733,
+          "peak": 65439,
+          "peak_block": 8192
+        },
+        "scenario_task": {
+          "ns": 1655.42,
+          "fail_ppm": 1833,
+          "peak": 60407,
+          "peak_block": 2048
+        },
+        "scenario_stream": {
+          "ns": 2961.24,
+          "fail_ppm": 41036,
+          "peak": 63013,
+          "peak_block": 4096
+        },
+        "scenario_mixed": {
+          "ns": 2314.33,
+          "fail_ppm": 13370,
+          "peak": 62127,
+          "peak_block": 2048
+        }
+      },
+      "smoke_pass": 1
+    },
+    "rtthread_of|65536|0": {
+      "impl": "rtthread_of",
+      "pool": 65536,
+      "external": 0,
+      "thr_mixed_ns": 1893.52,
+      "thr_ops": 100000,
+      "thr_fail": 0,
+      "thr_corrupt": 0,
+      "fixed": {
+        "16": 552.55,
+        "32": 548.95,
+        "64": 549.83,
+        "128": 550.6,
+        "256": 550.0,
+        "1024": 553.0
+      },
+      "scale": {
+        "8": 1548.0,
+        "16": 1590.33,
+        "32": 1669.6,
+        "64": 1821.33,
+        "128": 2132.13,
+        "256": 2685.2
+      },
+      "lat": {
+        "p50_cyc": 1434.375,
+        "p90_cyc": 3384.375,
+        "p99_cyc": 4396.875,
+        "p999_cyc": 8637.5,
+        "max_cyc": 8637.5
+      },
+      "cap": {
+        "largest": 65456,
+        "largest_pct": 99.8,
+        "fill16": 37408,
+        "fill24": 43632,
+        "fill32": 47584,
+        "fill32_pct": 72.6
+      },
+      "min": {
+        "min_alloc": 1,
+        "bs1": 0,
+        "bs8": 0,
+        "bs16": 0,
+        "bs32": 0,
+        "bs64": 0,
+        "ovh_min": -1,
+        "ovh_max": 0
+      },
+      "stress": {
+        "ops": 375000,
+        "total_ns": 680230000,
+        "ns": 1813.9466666666667,
+        "corrupt": 0,
+        "fail_ppm": 16,
+        "peak": 58394,
+        "pass": 1
+      },
+      "stab": {
+        "w": [
+          57524000,
+          57354000,
+          57111000,
+          57071000,
+          57095000,
+          57316000
+        ],
+        "drift": 0.99,
+        "leak": 0,
+        "w_avail": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "frag": {
+        "first_blocks": 450,
+        "first_bytes": 59392,
+        "refill_bytes": 32013,
+        "largest_after_holes": 16408,
+        "largest_pct": 25.0
+      },
+      "scen": {
+        "scenario_proto": {
+          "ns": 3281.5,
+          "fail_ppm": 0,
+          "peak": 1953,
+          "peak_block": 128
+        },
+        "scenario_gui": {
+          "ns": 4353.94,
+          "fail_ppm": 14010,
+          "peak": 60384,
+          "peak_block": 512
+        },
+        "scenario_sensor": {
+          "ns": 3087.64,
+          "fail_ppm": 0,
+          "peak": 730,
+          "peak_block": 96
+        },
+        "scenario_json": {
+          "ns": 3287.93,
+          "fail_ppm": 0,
+          "peak": 10579,
+          "peak_block": 1024
+        },
+        "scenario_log": {
+          "ns": 2234.77,
+          "fail_ppm": 1815,
+          "peak": 63027,
+          "peak_block": 4096
+        },
+        "scenario_audio": {
+          "ns": 1226.44,
+          "fail_ppm": 1083,
+          "peak": 61574,
+          "peak_block": 8192
+        },
+        "scenario_task": {
+          "ns": 2046.48,
+          "fail_ppm": 2033,
+          "peak": 60093,
+          "peak_block": 2048
+        },
+        "scenario_stream": {
+          "ns": 3048.32,
+          "fail_ppm": 36352,
+          "peak": 62399,
+          "peak_block": 4096
+        },
+        "scenario_mixed": {
+          "ns": 2695.73,
+          "fail_ppm": 11532,
+          "peak": 61880,
+          "peak_block": 2048
+        }
+      },
+      "smoke_pass": 1
+    },
+    "libc|65536|0": {
+      "impl": "libc",
+      "pool": 65536,
+      "external": 0,
+      "thr_mixed_ns": 4215.67,
+      "thr_ops": 100000,
+      "thr_fail": 0,
+      "thr_corrupt": 0,
+      "fixed": {
+        "16": 4755.55,
+        "32": 4774.96,
+        "64": 4951.73,
+        "128": 4994.11,
+        "256": 4881.76,
+        "1024": 5800.48
+      },
+      "scale": {
+        "8": 4032.2,
+        "16": 4007.86,
+        "32": 3947.46,
+        "64": 3900.2,
+        "128": 4025.26,
+        "256": 4108.86
+      },
+      "lat": {
+        "p50_cyc": 3243.75,
+        "p90_cyc": 4725.0,
+        "p99_cyc": 6421.875,
+        "p999_cyc": 11887.5,
+        "max_cyc": 11887.5
+      },
+      "cap": {
+        "largest": 65536,
+        "largest_pct": 100.0,
+        "fill16": 65536,
+        "fill24": 98304,
+        "fill32": 131072,
+        "fill32_pct": 200.0
+      },
+      "min": {
+        "min_alloc": 1,
+        "bs1": 0,
+        "bs8": 0,
+        "bs16": 0,
+        "bs32": 0,
+        "bs64": 0,
+        "ovh_min": -1,
+        "ovh_max": 0
+      },
+      "stress": {
+        "ops": 375000,
+        "total_ns": 1580835000,
+        "ns": 4215.56,
+        "corrupt": 0,
+        "fail_ppm": 0,
+        "peak": 58434,
+        "pass": 1
+      },
+      "stab": {
+        "w": [
+          126768000,
+          126973000,
+          126652000,
+          126729000,
+          126811000,
+          127052000
+        ],
+        "drift": 1.0,
+        "leak": 0,
+        "w_avail": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "frag": {
+        "first_blocks": 1024,
+        "first_bytes": 136241,
+        "refill_bytes": 0,
+        "largest_after_holes": 65536,
+        "largest_pct": 100.0
+      },
+      "scen": {
+        "scenario_proto": {
+          "ns": 7633.88,
+          "fail_ppm": 0,
+          "peak": 1953,
+          "peak_block": 128
+        },
+        "scenario_gui": {
+          "ns": 4128.83,
+          "fail_ppm": 0,
+          "peak": 75240,
+          "peak_block": 512
+        },
+        "scenario_sensor": {
+          "ns": 7625.37,
+          "fail_ppm": 0,
+          "peak": 730,
+          "peak_block": 96
+        },
+        "scenario_json": {
+          "ns": 8097.35,
+          "fail_ppm": 0,
+          "peak": 10579,
+          "peak_block": 1024
+        },
+        "scenario_log": {
+          "ns": 7009.14,
+          "fail_ppm": 0,
+          "peak": 122880,
+          "peak_block": 4096
+        },
+        "scenario_audio": {
+          "ns": 2920.38,
+          "fail_ppm": 0,
+          "peak": 65536,
+          "peak_block": 8192
+        },
+        "scenario_task": {
+          "ns": 4416.9,
+          "fail_ppm": 0,
+          "peak": 63007,
+          "peak_block": 2048
+        },
+        "scenario_stream": {
+          "ns": 24044.99,
+          "fail_ppm": 0,
+          "peak": 153342,
+          "peak_block": 4096
+        },
+        "scenario_mixed": {
+          "ns": 5707.11,
+          "fail_ppm": 0,
+          "peak": 79327,
+          "peak_block": 2048
+        }
+      },
+      "smoke_pass": 1
+    },
+    "fr4_64|65536|0": {
+      "impl": "fr4_64",
+      "pool": 65536,
+      "external": 0,
+      "thr_mixed_ns": 3180.37,
+      "thr_ops": 100000,
+      "thr_fail": 0,
+      "thr_corrupt": 0,
+      "fixed": {
+        "16": 3040.18,
+        "32": 3057.74,
+        "64": 3041.58,
+        "128": 3039.97,
+        "256": 3041.14,
+        "1024": 3041.73
+      },
+      "scale": {
+        "8": 2962.93,
+        "16": 2983.8,
+        "32": 3015.26,
+        "64": 3051.13,
+        "128": 3121.4,
+        "256": 3230.73
+      },
+      "lat": {
+        "p50_cyc": 2634.375,
+        "p90_cyc": 3884.375,
+        "p99_cyc": 5396.875,
+        "p999_cyc": 13915.625,
+        "max_cyc": 13915.625
+      },
+      "cap": {
+        "largest": 65520,
+        "largest_pct": 99.9,
+        "fill16": 43680,
+        "fill24": 49128,
+        "fill32": 52416,
+        "fill32_pct": 79.9
+      },
+      "min": {
+        "min_alloc": 1,
+        "bs1": 0,
+        "bs8": 0,
+        "bs16": 0,
+        "bs32": 0,
+        "bs64": 0,
+        "ovh_min": -1,
+        "ovh_max": 0
+      },
+      "stress": {
+        "ops": 375000,
+        "total_ns": 1181330000,
+        "ns": 3150.213333333333,
+        "corrupt": 0,
+        "fail_ppm": 5,
+        "peak": 58394,
+        "pass": 1
+      },
+      "stab": {
+        "w": [
+          95851000,
+          95802000,
+          96012000,
+          96425000,
+          96086000,
+          96424000
+        ],
+        "drift": 1.0,
+        "leak": 0,
+        "w_avail": [
+          65528,
+          65528,
+          65528,
+          65528,
+          65528,
+          65528
+        ]
+      },
+      "frag": {
+        "first_blocks": 456,
+        "first_bytes": 60253,
+        "refill_bytes": 33173,
+        "largest_after_holes": 16416,
+        "largest_pct": 25.0
+      },
+      "scen": {
+        "scenario_proto": {
+          "ns": 5708.82,
+          "fail_ppm": 0,
+          "peak": 1953,
+          "peak_block": 128
+        },
+        "scenario_gui": {
+          "ns": 4674.76,
+          "fail_ppm": 13253,
+          "peak": 61094,
+          "peak_block": 512
+        },
+        "scenario_sensor": {
+          "ns": 5561.91,
+          "fail_ppm": 0,
+          "peak": 730,
+          "peak_block": 96
+        },
+        "scenario_json": {
+          "ns": 5779.66,
+          "fail_ppm": 0,
+          "peak": 10579,
+          "peak_block": 1024
+        },
+        "scenario_log": {
+          "ns": 2598.35,
+          "fail_ppm": 2000,
+          "peak": 63213,
+          "peak_block": 4096
+        },
+        "scenario_audio": {
+          "ns": 2493.5,
+          "fail_ppm": 950,
+          "peak": 60792,
+          "peak_block": 8192
+        },
+        "scenario_task": {
+          "ns": 6938.62,
+          "fail_ppm": 973,
+          "peak": 61383,
+          "peak_block": 2048
+        },
+        "scenario_stream": {
+          "ns": 4105.12,
+          "fail_ppm": 36228,
+          "peak": 62598,
+          "peak_block": 4096
+        },
+        "scenario_mixed": {
+          "ns": 5051.38,
+          "fail_ppm": 10725,
+          "peak": 62264,
+          "peak_block": 2048
+        }
+      },
+      "smoke_pass": 1
+    },
+    "fr5|65536|0": {
+      "impl": "fr5",
+      "pool": 65536,
+      "external": 0,
+      "thr_mixed_ns": 3172.5,
+      "thr_ops": 100000,
+      "thr_fail": 0,
+      "thr_corrupt": 0,
+      "fixed": {
+        "16": 3004.0,
+        "32": 3021.91,
+        "64": 3022.2,
+        "128": 3005.81,
+        "256": 3020.7,
+        "1024": 3022.51
+      },
+      "scale": {
+        "8": 2949.93,
+        "16": 2971.0,
+        "32": 3002.53,
+        "64": 3042.33,
+        "128": 3116.53,
+        "256": 3226.66
+      },
+      "lat": {
+        "p50_cyc": 2634.375,
+        "p90_cyc": 3890.625,
+        "p99_cyc": 5396.875,
+        "p999_cyc": 7790.625,
+        "max_cyc": 7790.625
+      },
+      "cap": {
+        "largest": 65520,
+        "largest_pct": 99.9,
+        "fill16": 43680,
+        "fill24": 49128,
+        "fill32": 52416,
+        "fill32_pct": 79.9
+      },
+      "min": {
+        "min_alloc": 1,
+        "bs1": 0,
+        "bs8": 0,
+        "bs16": 0,
+        "bs32": 0,
+        "bs64": 0,
+        "ovh_min": -1,
+        "ovh_max": 0
+      },
+      "stress": {
+        "ops": 375000,
+        "total_ns": 1178612000,
+        "ns": 3142.9653333333335,
+        "corrupt": 0,
+        "fail_ppm": 8,
+        "peak": 58394,
+        "pass": 1
+      },
+      "stab": {
+        "w": [
+          95656000,
+          95658000,
+          95878000,
+          96281000,
+          95950000,
+          96293000
+        ],
+        "drift": 1.0,
+        "leak": 0,
+        "w_avail": [
+          65528,
+          65528,
+          65528,
+          65528,
+          65528,
+          65528
+        ]
+      },
+      "frag": {
+        "first_blocks": 456,
+        "first_bytes": 60253,
+        "refill_bytes": 33173,
+        "largest_after_holes": 16416,
+        "largest_pct": 25.0
+      },
+      "scen": {
+        "scenario_proto": {
+          "ns": 5681.81,
+          "fail_ppm": 0,
+          "peak": 1953,
+          "peak_block": 128
+        },
+        "scenario_gui": {
+          "ns": 3999.23,
+          "fail_ppm": 13253,
+          "peak": 61094,
+          "peak_block": 512
+        },
+        "scenario_sensor": {
+          "ns": 5542.87,
+          "fail_ppm": 0,
+          "peak": 730,
+          "peak_block": 96
+        },
+        "scenario_json": {
+          "ns": 5751.07,
+          "fail_ppm": 0,
+          "peak": 10579,
+          "peak_block": 1024
+        },
+        "scenario_log": {
+          "ns": 2571.8,
+          "fail_ppm": 2000,
+          "peak": 63213,
+          "peak_block": 4096
+        },
+        "scenario_audio": {
+          "ns": 2480.93,
+          "fail_ppm": 950,
+          "peak": 60792,
+          "peak_block": 8192
+        },
+        "scenario_task": {
+          "ns": 6917.41,
+          "fail_ppm": 973,
+          "peak": 61383,
+          "peak_block": 2048
+        },
+        "scenario_stream": {
+          "ns": 3957.33,
+          "fail_ppm": 36228,
+          "peak": 62598,
+          "peak_block": 4096
+        },
+        "scenario_mixed": {
+          "ns": 4980.11,
+          "fail_ppm": 10725,
+          "peak": 62264,
+          "peak_block": 2048
+        }
+      },
+      "smoke_pass": 1
+    },
+    "tlsf_v2|1048576|1": {
+      "impl": "tlsf_v2",
+      "pool": 1048576,
+      "external": 1,
+      "thr_mixed_ns": 2275.7,
+      "thr_ops": 100000,
+      "thr_fail": 0,
+      "thr_corrupt": 0,
+      "fixed": {
+        "16": 978.81,
+        "32": 976.9,
+        "64": 975.05,
+        "128": 973.92,
+        "256": 973.36,
+        "1024": 972.75
+      },
+      "scale": {
+        "8": 1693.0,
+        "16": 1690.86,
+        "32": 1683.13,
+        "64": 1671.4,
+        "128": 1658.0,
+        "256": 1638.06
+      },
+      "lat": {
+        "p50_cyc": 1353.125,
+        "p90_cyc": 1646.875,
+        "p99_cyc": 2940.625,
+        "p999_cyc": 8859.375,
+        "max_cyc": 8859.375
+      },
+      "cap": {
+        "largest": 1015800,
+        "largest_pct": 96.8,
+        "fill16": 65536,
+        "fill24": 98304,
+        "fill32": 131072,
+        "fill32_pct": 12.5
+      },
+      "min": {
+        "min_alloc": 1,
+        "bs1": 8,
+        "bs8": 8,
+        "bs16": 16,
+        "bs32": 32,
+        "bs64": 64,
+        "ovh_min": 0,
+        "ovh_max": 7
+      },
+      "stress": {
+        "ops": 375000,
+        "total_ns": 974699000,
+        "ns": 2599.1973333333335,
+        "corrupt": 0,
+        "fail_ppm": 0,
+        "peak": 453707,
+        "pass": 1
+      },
+      "stab": {
+        "w": [
+          68593000,
+          68250000,
+          69528000,
+          69193000,
+          68350000,
+          68748000
+        ],
+        "drift": 1.0,
+        "leak": 0,
+        "w_avail": [
+          1048560,
+          1048560,
+          1048560,
+          1048560,
+          1048560,
+          1048560
+        ]
+      },
+      "frag": {
+        "first_blocks": 1024,
+        "first_bytes": 136241,
+        "refill_bytes": 0,
+        "largest_after_holes": 884728,
+        "largest_pct": 84.3
+      },
+      "scen": {
+        "scenario_proto": {
+          "ns": 3431.64,
+          "fail_ppm": 0,
+          "peak": 1953,
+          "peak_block": 128
+        },
+        "scenario_gui": {
+          "ns": 1976.43,
+          "fail_ppm": 0,
+          "peak": 109715,
+          "peak_block": 512
+        },
+        "scenario_sensor": {
+          "ns": 3399.61,
+          "fail_ppm": 0,
+          "peak": 730,
+          "peak_block": 96
+        },
+        "scenario_json": {
+          "ns": 3594.56,
+          "fail_ppm": 0,
+          "peak": 10939,
+          "peak_block": 1024
+        },
+        "scenario_log": {
+          "ns": 1395.05,
+          "fail_ppm": 0,
+          "peak": 393216,
+          "peak_block": 4096
+        },
+        "scenario_audio": {
+          "ns": 1744.82,
+          "fail_ppm": 0,
+          "peak": 262144,
+          "peak_block": 8192
+        },
+        "scenario_task": {
+          "ns": 4224.84,
+          "fail_ppm": 0,
+          "peak": 112426,
+          "peak_block": 2048
+        },
+        "scenario_stream": {
+          "ns": 8561.6,
+          "fail_ppm": 0,
+          "peak": 284217,
+          "peak_block": 4096
+        },
+        "scenario_mixed": {
+          "ns": 7031.28,
+          "fail_ppm": 0,
+          "peak": 182703,
+          "peak_block": 2048
+        }
+      },
+      "smoke_pass": 1
+    },
+    "multiheap|1048576|1": {
+      "impl": "multiheap",
+      "pool": 1048576,
+      "external": 1,
+      "thr_mixed_ns": 3519.29,
+      "thr_ops": 100000,
+      "thr_fail": 0,
+      "thr_corrupt": 0,
+      "fixed": {
+        "16": 3193.1,
+        "32": 3215.98,
+        "64": 3240.1,
+        "128": 3373.46,
+        "256": 3350.03,
+        "1024": 3298.97
+      },
+      "scale": {
+        "8": 3149.33,
+        "16": 3107.53,
+        "32": 3053.66,
+        "64": 2993.73,
+        "128": 2982.4,
+        "256": 2881.26
+      },
+      "lat": {
+        "p50_cyc": 2206.25,
+        "p90_cyc": 3150.0,
+        "p99_cyc": 4840.625,
+        "p999_cyc": 9575.0,
+        "max_cyc": 9575.0
+      },
+      "cap": {
+        "largest": 1032192,
+        "largest_pct": 98.4,
+        "fill16": 65536,
+        "fill24": 98304,
+        "fill32": 131072,
+        "fill32_pct": 12.5
+      },
+      "min": {
+        "min_alloc": 1,
+        "bs1": 12,
+        "bs8": 12,
+        "bs16": 16,
+        "bs32": 32,
+        "bs64": 64,
+        "ovh_min": 0,
+        "ovh_max": 11
+      },
+      "stress": {
+        "ops": 375000,
+        "total_ns": 1421665000,
+        "ns": 3791.1066666666666,
+        "corrupt": 0,
+        "fail_ppm": 0,
+        "peak": 453707,
+        "pass": 1
+      },
+      "stab": {
+        "w": [
+          105787000,
+          105733000,
+          107062000,
+          106547000,
+          106029000,
+          105722000
+        ],
+        "drift": 0.99,
+        "leak": 0,
+        "w_avail": [
+          1046672,
+          1046672,
+          1046672,
+          1046672,
+          1046672,
+          1046672
+        ]
+      },
+      "frag": {
+        "first_blocks": 1024,
+        "first_bytes": 136241,
+        "refill_bytes": 0,
+        "largest_after_holes": 901120,
+        "largest_pct": 85.9
+      },
+      "scen": {
+        "scenario_proto": {
+          "ns": 5893.44,
+          "fail_ppm": 0,
+          "peak": 1953,
+          "peak_block": 128
+        },
+        "scenario_gui": {
+          "ns": 3385.32,
+          "fail_ppm": 0,
+          "peak": 109715,
+          "peak_block": 512
+        },
+        "scenario_sensor": {
+          "ns": 5963.05,
+          "fail_ppm": 0,
+          "peak": 730,
+          "peak_block": 96
+        },
+        "scenario_json": {
+          "ns": 6443.32,
+          "fail_ppm": 0,
+          "peak": 10939,
+          "peak_block": 1024
+        },
+        "scenario_log": {
+          "ns": 2225.41,
+          "fail_ppm": 0,
+          "peak": 393216,
+          "peak_block": 4096
+        },
+        "scenario_audio": {
+          "ns": 2621.88,
+          "fail_ppm": 0,
+          "peak": 262144,
+          "peak_block": 8192
+        },
+        "scenario_task": {
+          "ns": 5678.4,
+          "fail_ppm": 0,
+          "peak": 112426,
+          "peak_block": 2048
+        },
+        "scenario_stream": {
+          "ns": 10204.08,
+          "fail_ppm": 0,
+          "peak": 284217,
+          "peak_block": 4096
+        },
+        "scenario_mixed": {
+          "ns": 9140.82,
+          "fail_ppm": 0,
+          "peak": 182703,
+          "peak_block": 2048
+        }
+      },
+      "smoke_pass": 1
+    },
+    "seg|1048576|1": {
+      "impl": "seg",
+      "pool": 1048576,
+      "external": 1,
+      "thr_mixed_ns": 2458.75,
+      "thr_ops": 100000,
+      "thr_fail": 0,
+      "thr_corrupt": 0,
+      "fixed": {
+        "16": 1403.26,
+        "32": 1405.14,
+        "64": 1403.49,
+        "128": 1410.27,
+        "256": 1407.95,
+        "1024": 1426.05
+      },
+      "scale": {
+        "8": 1901.53,
+        "16": 1898.73,
+        "32": 1888.26,
+        "64": 1873.13,
+        "128": 1856.4,
+        "256": 1832.2
+      },
+      "lat": {
+        "p50_cyc": 1525.0,
+        "p90_cyc": 1837.5,
+        "p99_cyc": 3071.875,
+        "p999_cyc": 20431.25,
+        "max_cyc": 20431.25
+      },
+      "cap": {
+        "largest": 1047068,
+        "largest_pct": 99.8,
+        "fill16": 65536,
+        "fill24": 98304,
+        "fill32": 131072,
+        "fill32_pct": 12.5
+      },
+      "min": {
+        "min_alloc": 1,
+        "bs1": 12,
+        "bs8": 12,
+        "bs16": 20,
+        "bs32": 36,
+        "bs64": 68,
+        "ovh_min": 0,
+        "ovh_max": 11
+      },
+      "stress": {
+        "ops": 375000,
+        "total_ns": 1029863000,
+        "ns": 2746.3013333333333,
+        "corrupt": 0,
+        "fail_ppm": 0,
+        "peak": 453707,
+        "pass": 1
+      },
+      "stab": {
+        "w": [
+          73939000,
+          74478000,
+          75222000,
+          74901000,
+          74606000,
+          74025000
+        ],
+        "drift": 1.0,
+        "leak": 0,
+        "w_avail": [
+          1047080,
+          1047080,
+          1047080,
+          1047080,
+          1047080,
+          1047080
+        ]
+      },
+      "frag": {
+        "first_blocks": 1024,
+        "first_bytes": 136241,
+        "refill_bytes": 0,
+        "largest_after_holes": 894828,
+        "largest_pct": 85.3
+      },
+      "scen": {
+        "scenario_proto": {
+          "ns": 3791.2,
+          "fail_ppm": 0,
+          "peak": 1953,
+          "peak_block": 128
+        },
+        "scenario_gui": {
+          "ns": 2248.54,
+          "fail_ppm": 0,
+          "peak": 109715,
+          "peak_block": 512
+        },
+        "scenario_sensor": {
+          "ns": 3765.4,
+          "fail_ppm": 0,
+          "peak": 730,
+          "peak_block": 96
+        },
+        "scenario_json": {
+          "ns": 3957.5,
+          "fail_ppm": 0,
+          "peak": 10939,
+          "peak_block": 1024
+        },
+        "scenario_log": {
+          "ns": 1548.25,
+          "fail_ppm": 0,
+          "peak": 393216,
+          "peak_block": 4096
+        },
+        "scenario_audio": {
+          "ns": 2035.65,
+          "fail_ppm": 0,
+          "peak": 262144,
+          "peak_block": 8192
+        },
+        "scenario_task": {
+          "ns": 4407.16,
+          "fail_ppm": 0,
+          "peak": 112426,
+          "peak_block": 2048
+        },
+        "scenario_stream": {
+          "ns": 8683.18,
+          "fail_ppm": 0,
+          "peak": 284217,
+          "peak_block": 4096
+        },
+        "scenario_mixed": {
+          "ns": 7284.32,
+          "fail_ppm": 0,
+          "peak": 182703,
+          "peak_block": 2048
+        }
+      },
+      "smoke_pass": 1
+    },
+    "fr5|1048576|1": {
+      "impl": "fr5",
+      "pool": 1048576,
+      "external": 1,
+      "thr_mixed_ns": 4674.17,
+      "thr_ops": 100000,
+      "thr_fail": 0,
+      "thr_corrupt": 0,
+      "fixed": {
+        "16": 3011.66,
+        "32": 3049.42,
+        "64": 3047.05,
+        "128": 3049.99,
+        "256": 3048.75,
+        "1024": 3045.33
+      },
+      "scale": {
+        "8": 2959.4,
+        "16": 2975.86,
+        "32": 3010.4,
+        "64": 3049.6,
+        "128": 3122.93,
+        "256": 3236.06
+      },
+      "lat": {
+        "p50_cyc": 2643.75,
+        "p90_cyc": 3940.625,
+        "p99_cyc": 5934.375,
+        "p999_cyc": 13868.75,
+        "max_cyc": 13868.75
+      },
+      "cap": {
+        "largest": 1048560,
+        "largest_pct": 99.9,
+        "fill16": 65536,
+        "fill24": 98304,
+        "fill32": 131072,
+        "fill32_pct": 12.5
+      },
+      "min": {
+        "min_alloc": 1,
+        "bs1": 0,
+        "bs8": 0,
+        "bs16": 0,
+        "bs32": 0,
+        "bs64": 0,
+        "ovh_min": -1,
+        "ovh_max": 0
+      },
+      "stress": {
+        "ops": 375000,
+        "total_ns": 1909392000,
+        "ns": 5091.712,
+        "corrupt": 0,
+        "fail_ppm": 0,
+        "peak": 453707,
+        "pass": 1
+      },
+      "stab": {
+        "w": [
+          138519000,
+          138796000,
+          140503000,
+          140346000,
+          140042000,
+          141470000
+        ],
+        "drift": 1.02,
+        "leak": 0,
+        "w_avail": [
+          1048568,
+          1048568,
+          1048568,
+          1048568,
+          1048568,
+          1048568
+        ]
+      },
+      "frag": {
+        "first_blocks": 1024,
+        "first_bytes": 136241,
+        "refill_bytes": 0,
+        "largest_after_holes": 900672,
+        "largest_pct": 85.8
+      },
+      "scen": {
+        "scenario_proto": {
+          "ns": 5701.54,
+          "fail_ppm": 0,
+          "peak": 1953,
+          "peak_block": 128
+        },
+        "scenario_gui": {
+          "ns": 7726.96,
+          "fail_ppm": 0,
+          "peak": 109715,
+          "peak_block": 512
+        },
+        "scenario_sensor": {
+          "ns": 5557.58,
+          "fail_ppm": 0,
+          "peak": 730,
+          "peak_block": 96
+        },
+        "scenario_json": {
+          "ns": 5784.5,
+          "fail_ppm": 0,
+          "peak": 10939,
+          "peak_block": 1024
+        },
+        "scenario_log": {
+          "ns": 36494.54,
+          "fail_ppm": 0,
+          "peak": 393216,
+          "peak_block": 4096
+        },
+        "scenario_audio": {
+          "ns": 67063.1,
+          "fail_ppm": 0,
+          "peak": 262144,
+          "peak_block": 8192
+        },
+        "scenario_task": {
+          "ns": 13161.74,
+          "fail_ppm": 0,
+          "peak": 112426,
+          "peak_block": 2048
+        },
+        "scenario_stream": {
+          "ns": 22529.96,
+          "fail_ppm": 0,
+          "peak": 284217,
+          "peak_block": 4096
+        },
+        "scenario_mixed": {
+          "ns": 12137.4,
+          "fail_ppm": 0,
+          "peak": 182703,
+          "peak_block": 2048
+        }
+      },
+      "smoke_pass": 1
+    }
+  },
+  "fresh_stm32": {
+    "tlsf_v2|65536|0": {
+      "impl": "tlsf_v2",
+      "pool": 65536,
+      "external": 0,
+      "thr_mixed_ns": 5513.67,
+      "thr_ops": 100000,
+      "thr_fail": 0,
+      "thr_corrupt": 0,
+      "fixed": {
+        "16": 2858.63,
+        "32": 2858.63,
+        "64": 2858.63,
+        "128": 2858.63,
+        "256": 2858.63,
+        "1024": 2837.05
+      },
+      "scale": {
+        "8": 5347.06,
+        "16": 5320.4,
+        "32": 5262.93,
+        "64": 5180.2,
+        "128": 5093.66,
+        "256": 0.0
+      },
+      "lat": {
+        "p50_cyc": 4547.619047619047,
+        "p90_cyc": 5369.047619047618,
+        "p99_cyc": 6874.999999999999,
+        "p999_cyc": 9714.285714285714,
+        "max_cyc": 9714.285714285714
+      },
+      "cap": {
+        "largest": 63480,
+        "largest_pct": 96.8,
+        "fill16": 43680,
+        "fill24": 49128,
+        "fill32": 52416,
+        "fill32_pct": 79.9
+      },
+      "min": {
+        "min_alloc": 1,
+        "bs1": 8,
+        "bs8": 8,
+        "bs16": 16,
+        "bs32": 32,
+        "bs64": 64,
+        "ovh_min": 0,
+        "ovh_max": 7
+      },
+      "stress": {
+        "ops": 375000,
+        "total_ns": 2126500000,
+        "ns": 5670.666666666667,
+        "corrupt": 0,
+        "fail_ppm": 32,
+        "peak": 57726,
+        "pass": 1
+      },
+      "stab": {
+        "w": [
+          165870000,
+          165830000,
+          165233000,
+          166134000,
+          165566000,
+          165732000
+        ],
+        "drift": 0.99,
+        "leak": 0,
+        "w_avail": [
+          65520,
+          65520,
+          65520,
+          65520,
+          65520,
+          65520
+        ]
+      },
+      "frag": {
+        "first_blocks": 456,
+        "first_bytes": 60253,
+        "refill_bytes": 34090,
+        "largest_after_holes": 16376,
+        "largest_pct": 24.9
+      },
+      "scen": {
+        "scenario_proto": {
+          "ns": 11160.17,
+          "fail_ppm": 0,
+          "peak": 1953,
+          "peak_block": 128
+        },
+        "scenario_gui": {
+          "ns": 4440.18,
+          "fail_ppm": 14553,
+          "peak": 62412,
+          "peak_block": 512
+        },
+        "scenario_sensor": {
+          "ns": 11146.68,
+          "fail_ppm": 0,
+          "peak": 730,
+          "peak_block": 96
+        },
+        "scenario_json": {
+          "ns": 11647.19,
+          "fail_ppm": 0,
+          "peak": 10579,
+          "peak_block": 1024
+        },
+        "scenario_log": {
+          "ns": 3474.81,
+          "fail_ppm": 3745,
+          "peak": 64203,
+          "peak_block": 4096
+        },
+        "scenario_audio": {
+          "ns": 2607.38,
+          "fail_ppm": 350,
+          "peak": 65442,
+          "peak_block": 8192
+        },
+        "scenario_task": {
+          "ns": 5583.06,
+          "fail_ppm": 773,
+          "peak": 60885,
+          "peak_block": 2048
+        },
+        "scenario_stream": {
+          "ns": 6686.65,
+          "fail_ppm": 40864,
+          "peak": 63708,
+          "peak_block": 4096
+        },
+        "scenario_mixed": {
+          "ns": 6786.39,
+          "fail_ppm": 10445,
+          "peak": 63036,
+          "peak_block": 2048
+        }
+      },
+      "smoke_pass": 1
+    },
+    "tlsf_v1|65536|0": {
+      "impl": "tlsf_v1",
+      "pool": 65536,
+      "external": 0,
+      "thr_mixed_ns": 6931.87,
+      "thr_ops": 100000,
+      "thr_fail": 0,
+      "thr_corrupt": 0,
+      "fixed": {
+        "16": 5948.82,
+        "32": 5948.83,
+        "64": 5948.82,
+        "128": 5948.83,
+        "256": 5948.83,
+        "1024": 5901.39
+      },
+      "scale": {
+        "8": 6900.4,
+        "16": 6819.26,
+        "32": 6677.8,
+        "64": 6544.66,
+        "128": 6402.13,
+        "256": 0.0
+      },
+      "lat": {
+        "p50_cyc": 5392.857142857142,
+        "p90_cyc": 7178.5714285714275,
+        "p99_cyc": 9172.619047619046,
+        "p999_cyc": 12511.90476190476,
+        "max_cyc": 12511.90476190476
+      },
+      "cap": {
+        "largest": 63472,
+        "largest_pct": 96.8,
+        "fill16": 32752,
+        "fill24": 39288,
+        "fill32": 43648,
+        "fill32_pct": 66.6
+      },
+      "min": {
+        "min_alloc": 1,
+        "bs1": 8,
+        "bs8": 8,
+        "bs16": 16,
+        "bs32": 32,
+        "bs64": 64,
+        "ovh_min": 0,
+        "ovh_max": 7
+      },
+      "stress": {
+        "ops": 375000,
+        "total_ns": 2685165000,
+        "ns": 7160.44,
+        "corrupt": 0,
+        "fail_ppm": 32,
+        "peak": 58394,
+        "pass": 1
+      },
+      "stab": {
+        "w": [
+          208421000,
+          208964000,
+          207990000,
+          208504000,
+          208497000,
+          208980000
+        ],
+        "drift": 1.0,
+        "leak": 0,
+        "w_avail": [
+          65512,
+          65512,
+          65512,
+          65512,
+          65512,
+          65512
+        ]
+      },
+      "frag": {
+        "first_blocks": 433,
+        "first_bytes": 57037,
+        "refill_bytes": 30751,
+        "largest_after_holes": 15856,
+        "largest_pct": 24.1
+      },
+      "scen": {
+        "scenario_proto": {
+          "ns": 13616.73,
+          "fail_ppm": 0,
+          "peak": 1953,
+          "peak_block": 128
+        },
+        "scenario_gui": {
+          "ns": 5535.05,
+          "fail_ppm": 17003,
+          "peak": 61049,
+          "peak_block": 512
+        },
+        "scenario_sensor": {
+          "ns": 13866.2,
+          "fail_ppm": 0,
+          "peak": 730,
+          "peak_block": 96
+        },
+        "scenario_json": {
+          "ns": 14516.44,
+          "fail_ppm": 0,
+          "peak": 10579,
+          "peak_block": 1024
+        },
+        "scenario_log": {
+          "ns": 4816.45,
+          "fail_ppm": 2690,
+          "peak": 63936,
+          "peak_block": 4096
+        },
+        "scenario_audio": {
+          "ns": 3053.45,
+          "fail_ppm": 641,
+          "peak": 65374,
+          "peak_block": 8192
+        },
+        "scenario_task": {
+          "ns": 6500.25,
+          "fail_ppm": 773,
+          "peak": 60424,
+          "peak_block": 2048
+        },
+        "scenario_stream": {
+          "ns": 8404.07,
+          "fail_ppm": 41136,
+          "peak": 63328,
+          "peak_block": 4096
+        },
+        "scenario_mixed": {
+          "ns": 8151.3,
+          "fail_ppm": 10807,
+          "peak": 63153,
+          "peak_block": 2048
+        }
+      },
+      "smoke_pass": 1
+    },
+    "tlsf_of|65536|0": {
+      "impl": "tlsf_of",
+      "pool": 65536,
+      "external": 0,
+      "thr_mixed_ns": 5421.24,
+      "thr_ops": 100000,
+      "thr_fail": 0,
+      "thr_corrupt": 0,
+      "fixed": {
+        "16": 3053.2,
+        "32": 3058.03,
+        "64": 3146.39,
+        "128": 3146.39,
+        "256": 3146.39,
+        "1024": 3119.41
+      },
+      "scale": {
+        "8": 5354.93,
+        "16": 5338.6,
+        "32": 5267.46,
+        "64": 5193.53,
+        "128": 5115.26,
+        "256": 0.0
+      },
+      "lat": {
+        "p50_cyc": 4571.428571428571,
+        "p90_cyc": 5529.761904761904,
+        "p99_cyc": 6351.190476190475,
+        "p999_cyc": 8113.095238095237,
+        "max_cyc": 8113.095238095237
+      },
+      "cap": {
+        "largest": 63488,
+        "largest_pct": 96.8,
+        "fill16": 51744,
+        "fill24": 55440,
+        "fill32": 57472,
+        "fill32_pct": 87.6
+      },
+      "min": {
+        "min_alloc": 1,
+        "bs1": 12,
+        "bs8": 12,
+        "bs16": 16,
+        "bs32": 32,
+        "bs64": 64,
+        "ovh_min": 0,
+        "ovh_max": 11
+      },
+      "stress": {
+        "ops": 375000,
+        "total_ns": 2092306000,
+        "ns": 5579.482666666667,
+        "corrupt": 0,
+        "fail_ppm": 16,
+        "peak": 58394,
+        "pass": 1
+      },
+      "stab": {
+        "w": [
+          163323000,
+          163470000,
+          163250000,
+          163334000,
+          163187000,
+          163408000
+        ],
+        "drift": 1.0,
+        "leak": 0,
+        "w_avail": [
+          64676,
+          64676,
+          64676,
+          64676,
+          64676,
+          64676
+        ]
+      },
+      "frag": {
+        "first_blocks": 464,
+        "first_bytes": 61641,
+        "refill_bytes": 36446,
+        "largest_after_holes": 15872,
+        "largest_pct": 24.2
+      },
+      "scen": {
+        "scenario_proto": {
+          "ns": 11162.11,
+          "fail_ppm": 0,
+          "peak": 1953,
+          "peak_block": 128
+        },
+        "scenario_gui": {
+          "ns": 4465.27,
+          "fail_ppm": 16603,
+          "peak": 62174,
+          "peak_block": 512
+        },
+        "scenario_sensor": {
+          "ns": 11161.25,
+          "fail_ppm": 0,
+          "peak": 730,
+          "peak_block": 96
+        },
+        "scenario_json": {
+          "ns": 11821.28,
+          "fail_ppm": 0,
+          "peak": 10579,
+          "peak_block": 1024
+        },
+        "scenario_log": {
+          "ns": 3888.04,
+          "fail_ppm": 3100,
+          "peak": 62725,
+          "peak_block": 4096
+        },
+        "scenario_audio": {
+          "ns": 2870.55,
+          "fail_ppm": 891,
+          "peak": 64572,
+          "peak_block": 8192
+        },
+        "scenario_task": {
+          "ns": 4859.38,
+          "fail_ppm": 966,
+          "peak": 61080,
+          "peak_block": 2048
+        },
+        "scenario_stream": {
+          "ns": 6137.9,
+          "fail_ppm": 41308,
+          "peak": 62952,
+          "peak_block": 4096
+        },
+        "scenario_mixed": {
+          "ns": 5990.2,
+          "fail_ppm": 11740,
+          "peak": 62722,
+          "peak_block": 2048
+        }
+      },
+      "smoke_pass": 1
+    },
+    "multiheap|65536|0": {
+      "impl": "multiheap",
+      "pool": 65536,
+      "external": 0,
+      "thr_mixed_ns": 6098.54,
+      "thr_ops": 100000,
+      "thr_fail": 0,
+      "thr_corrupt": 0,
+      "fixed": {
+        "16": 3728.61,
+        "32": 3733.07,
+        "64": 3811.94,
+        "128": 3811.94,
+        "256": 3811.94,
+        "1024": 3784.97
+      },
+      "scale": {
+        "8": 6032.2,
+        "16": 6016.33,
+        "32": 5946.06,
+        "64": 5878.86,
+        "128": 5810.8,
+        "256": 0.0
+      },
+      "lat": {
+        "p50_cyc": 5035.714285714285,
+        "p90_cyc": 6023.809523809523,
+        "p99_cyc": 7130.95238095238,
+        "p999_cyc": 8755.95238095238,
+        "max_cyc": 8755.95238095238
+      },
+      "cap": {
+        "largest": 63488,
+        "largest_pct": 96.8,
+        "fill16": 51776,
+        "fill24": 55464,
+        "fill32": 57536,
+        "fill32_pct": 87.7
+      },
+      "min": {
+        "min_alloc": 1,
+        "bs1": 12,
+        "bs8": 12,
+        "bs16": 16,
+        "bs32": 32,
+        "bs64": 64,
+        "ovh_min": 0,
+        "ovh_max": 11
+      },
+      "stress": {
+        "ops": 375000,
+        "total_ns": 2342281000,
+        "ns": 6246.082666666666,
+        "corrupt": 0,
+        "fail_ppm": 16,
+        "peak": 55220,
+        "pass": 1
+      },
+      "stab": {
+        "w": [
+          183537000,
+          183700000,
+          183470000,
+          183620000,
+          183392000,
+          183663000
+        ],
+        "drift": 1.0,
+        "leak": 0,
+        "w_avail": [
+          64732,
+          64732,
+          64732,
+          64732,
+          64732,
+          64732
+        ]
+      },
+      "frag": {
+        "first_blocks": 465,
+        "first_bytes": 61731,
+        "refill_bytes": 36508,
+        "largest_after_holes": 15872,
+        "largest_pct": 24.2
+      },
+      "scen": {
+        "scenario_proto": {
+          "ns": 12175.03,
+          "fail_ppm": 0,
+          "peak": 1953,
+          "peak_block": 128
+        },
+        "scenario_gui": {
+          "ns": 5469.91,
+          "fail_ppm": 16486,
+          "peak": 62091,
+          "peak_block": 512
+        },
+        "scenario_sensor": {
+          "ns": 12172.08,
+          "fail_ppm": 0,
+          "peak": 730,
+          "peak_block": 96
+        },
+        "scenario_json": {
+          "ns": 12794.69,
+          "fail_ppm": 0,
+          "peak": 10579,
+          "peak_block": 1024
+        },
+        "scenario_log": {
+          "ns": 4556.8,
+          "fail_ppm": 3255,
+          "peak": 62725,
+          "peak_block": 4096
+        },
+        "scenario_audio": {
+          "ns": 4095.57,
+          "fail_ppm": 600,
+          "peak": 64677,
+          "peak_block": 8192
+        },
+        "scenario_task": {
+          "ns": 5968.32,
+          "fail_ppm": 1080,
+          "peak": 60741,
+          "peak_block": 2048
+        },
+        "scenario_stream": {
+          "ns": 6795.69,
+          "fail_ppm": 41620,
+          "peak": 62840,
+          "peak_block": 4096
+        },
+        "scenario_mixed": {
+          "ns": 6947.28,
+          "fail_ppm": 12050,
+          "peak": 62293,
+          "peak_block": 2048
+        }
+      },
+      "smoke_pass": 1
+    },
+    "memsuite|65536|0": {
+      "impl": "memsuite",
+      "pool": 65536,
+      "external": 0,
+      "thr_mixed_ns": 7663.31,
+      "thr_ops": 100000,
+      "thr_fail": 27550,
+      "thr_corrupt": 0,
+      "fixed": {
+        "16": 3527.91,
+        "32": 3557.67,
+        "64": 3652.91,
+        "128": 3807.67,
+        "256": 4615.05,
+        "1024": 0.0
+      },
+      "scale": {
+        "8": 7186.53,
+        "16": 7161.4,
+        "32": 7166.2,
+        "64": 7278.0,
+        "128": 7826.2,
+        "256": 0.0
+      },
+      "lat": {
+        "p50_cyc": 5101.190476190475,
+        "p90_cyc": 9976.190476190475,
+        "p99_cyc": 14749.999999999998,
+        "p999_cyc": 26422.619047619046,
+        "max_cyc": 26422.619047619046
+      },
+      "cap": {
+        "largest": 4080,
+        "largest_pct": 6.2,
+        "fill16": 13616,
+        "fill24": 11592,
+        "fill32": 15456,
+        "fill32_pct": 23.5
+      },
+      "min": {
+        "min_alloc": 1,
+        "bs1": 16,
+        "bs8": 16,
+        "bs16": 16,
+        "bs32": 32,
+        "bs64": 64,
+        "ovh_min": 0,
+        "ovh_max": 31
+      },
+      "stress": {
+        "ops": 375000,
+        "total_ns": 2766809000,
+        "ns": 7378.157333333334,
+        "corrupt": 0,
+        "fail_ppm": 650888,
+        "peak": 6390,
+        "pass": 1
+      },
+      "stab": {
+        "w": [
+          228612000,
+          228210000,
+          228640000,
+          229052000,
+          228520000,
+          228144000
+        ],
+        "drift": 0.99,
+        "leak": 0,
+        "w_avail": [
+          1120,
+          1120,
+          1120,
+          1120,
+          1120,
+          1120
+        ]
+      },
+      "frag": {
+        "first_blocks": 98,
+        "first_bytes": 12742,
+        "refill_bytes": 10499,
+        "largest_after_holes": 512,
+        "largest_pct": 0.7
+      },
+      "scen": {
+        "scenario_proto": {
+          "ns": 13068.92,
+          "fail_ppm": 0,
+          "peak": 1953,
+          "peak_block": 128
+        },
+        "scenario_gui": {
+          "ns": 15396.98,
+          "fail_ppm": 217303,
+          "peak": 21765,
+          "peak_block": 512
+        },
+        "scenario_sensor": {
+          "ns": 13733.25,
+          "fail_ppm": 0,
+          "peak": 730,
+          "peak_block": 96
+        },
+        "scenario_json": {
+          "ns": 13738.43,
+          "fail_ppm": 307450,
+          "peak": 4698,
+          "peak_block": 1008
+        },
+        "scenario_log": {
+          "ns": 14277.31,
+          "fail_ppm": 12720,
+          "peak": 10810,
+          "peak_block": 991
+        },
+        "scenario_audio": {
+          "ns": 5134.48,
+          "fail_ppm": 1000000,
+          "peak": 0,
+          "peak_block": 0
+        },
+        "scenario_task": {
+          "ns": 10162.32,
+          "fail_ppm": 471580,
+          "peak": 8057,
+          "peak_block": 1008
+        },
+        "scenario_stream": {
+          "ns": 13432.74,
+          "fail_ppm": 152544,
+          "peak": 11866,
+          "peak_block": 1003
+        },
+        "scenario_mixed": {
+          "ns": 12362.57,
+          "fail_ppm": 298760,
+          "peak": 11425,
+          "peak_block": 1007
+        }
+      },
+      "smoke_pass": 0
+    },
+    "seg|65536|0": {
+      "impl": "seg",
+      "pool": 65536,
+      "external": 0,
+      "thr_mixed_ns": 6275.18,
+      "thr_ops": 100000,
+      "thr_fail": 0,
+      "thr_corrupt": 0,
+      "fixed": {
+        "16": 3840.96,
+        "32": 3840.96,
+        "64": 3840.96,
+        "128": 3840.96,
+        "256": 3840.96,
+        "1024": 3810.27
+      },
+      "scale": {
+        "8": 6197.06,
+        "16": 6147.26,
+        "32": 6033.86,
+        "64": 5927.73,
+        "128": 5827.53,
+        "256": 0.0
+      },
+      "lat": {
+        "p50_cyc": 4994.047619047618,
+        "p90_cyc": 6083.333333333333,
+        "p99_cyc": 8654.761904761905,
+        "p999_cyc": 10863.095238095237,
+        "max_cyc": 10863.095238095237
+      },
+      "cap": {
+        "largest": 64300,
+        "largest_pct": 98.1,
+        "fill16": 32144,
+        "fill24": 38568,
+        "fill32": 42848,
+        "fill32_pct": 65.3
+      },
+      "min": {
+        "min_alloc": 1,
+        "bs1": 12,
+        "bs8": 12,
+        "bs16": 20,
+        "bs32": 36,
+        "bs64": 68,
+        "ovh_min": 0,
+        "ovh_max": 11
+      },
+      "stress": {
+        "ops": 375000,
+        "total_ns": 2426331000,
+        "ns": 6470.216,
+        "corrupt": 0,
+        "fail_ppm": 10,
+        "peak": 58394,
+        "pass": 1
+      },
+      "stab": {
+        "w": [
+          188797000,
+          188496000,
+          188492000,
+          189035000,
+          188760000,
+          189143000
+        ],
+        "drift": 1.0,
+        "leak": 0,
+        "w_avail": [
+          64312,
+          64312,
+          64312,
+          64312,
+          64312,
+          64312
+        ]
+      },
+      "frag": {
+        "first_blocks": 435,
+        "first_bytes": 57458,
+        "refill_bytes": 31576,
+        "largest_after_holes": 15756,
+        "largest_pct": 24.0
+      },
+      "scen": {
+        "scenario_proto": {
+          "ns": 12322.83,
+          "fail_ppm": 0,
+          "peak": 1953,
+          "peak_block": 128
+        },
+        "scenario_gui": {
+          "ns": 5570.24,
+          "fail_ppm": 19033,
+          "peak": 60431,
+          "peak_block": 512
+        },
+        "scenario_sensor": {
+          "ns": 12405.42,
+          "fail_ppm": 0,
+          "peak": 730,
+          "peak_block": 96
+        },
+        "scenario_json": {
+          "ns": 12914.37,
+          "fail_ppm": 0,
+          "peak": 10579,
+          "peak_block": 1024
+        },
+        "scenario_log": {
+          "ns": 4481.42,
+          "fail_ppm": 3310,
+          "peak": 62841,
+          "peak_block": 4096
+        },
+        "scenario_audio": {
+          "ns": 4064.42,
+          "fail_ppm": 950,
+          "peak": 64185,
+          "peak_block": 8192
+        },
+        "scenario_task": {
+          "ns": 6704.37,
+          "fail_ppm": 1400,
+          "peak": 60585,
+          "peak_block": 2048
+        },
+        "scenario_stream": {
+          "ns": 7688.69,
+          "fail_ppm": 40436,
+          "peak": 62523,
+          "peak_block": 4096
+        },
+        "scenario_mixed": {
+          "ns": 7938.61,
+          "fail_ppm": 12695,
+          "peak": 62520,
+          "peak_block": 2048
+        }
+      },
+      "smoke_pass": 1
+    },
+    "chain|65536|0": {
+      "impl": "chain",
+      "pool": 65536,
+      "external": 0,
+      "thr_mixed_ns": 6219.26,
+      "thr_ops": 100000,
+      "thr_fail": 0,
+      "thr_corrupt": 0,
+      "fixed": {
+        "16": 2882.63,
+        "32": 2882.63,
+        "64": 2882.62,
+        "128": 2882.62,
+        "256": 2882.62,
+        "1024": 2884.3
+      },
+      "scale": {
+        "8": 5742.2,
+        "16": 5842.26,
+        "32": 5852.8,
+        "64": 5824.46,
+        "128": 5803.06,
+        "256": 0.0
+      },
+      "lat": {
+        "p50_cyc": 4666.666666666666,
+        "p90_cyc": 5994.047619047618,
+        "p99_cyc": 9124.999999999998,
+        "p999_cyc": 11357.142857142855,
+        "max_cyc": 11357.142857142855
+      },
+      "cap": {
+        "largest": 65484,
+        "largest_pct": 99.9,
+        "fill16": 32736,
+        "fill24": 39288,
+        "fill32": 43648,
+        "fill32_pct": 66.6
+      },
+      "min": {
+        "min_alloc": 1,
+        "bs1": 20,
+        "bs8": 20,
+        "bs16": 20,
+        "bs32": 36,
+        "bs64": 68,
+        "ovh_min": 0,
+        "ovh_max": 19
+      },
+      "stress": {
+        "ops": 375000,
+        "total_ns": 2366876000,
+        "ns": 6311.669333333333,
+        "corrupt": 0,
+        "fail_ppm": 10,
+        "peak": 53709,
+        "pass": 1
+      },
+      "stab": {
+        "w": [
+          187149000,
+          187292000,
+          186705000,
+          187254000,
+          186898000,
+          187663000
+        ],
+        "drift": 1.0,
+        "leak": 0,
+        "w_avail": [
+          65496,
+          65496,
+          65496,
+          65496,
+          65496,
+          65496
+        ]
+      },
+      "frag": {
+        "first_blocks": 444,
+        "first_bytes": 58484,
+        "refill_bytes": 31604,
+        "largest_after_holes": 16236,
+        "largest_pct": 24.7
+      },
+      "scen": {
+        "scenario_proto": {
+          "ns": 11980.96,
+          "fail_ppm": 0,
+          "peak": 1953,
+          "peak_block": 128
+        },
+        "scenario_gui": {
+          "ns": 5261.87,
+          "fail_ppm": 17153,
+          "peak": 61506,
+          "peak_block": 512
+        },
+        "scenario_sensor": {
+          "ns": 11665.1,
+          "fail_ppm": 0,
+          "peak": 730,
+          "peak_block": 96
+        },
+        "scenario_json": {
+          "ns": 12381.75,
+          "fail_ppm": 0,
+          "peak": 10579,
+          "peak_block": 1024
+        },
+        "scenario_log": {
+          "ns": 4234.62,
+          "fail_ppm": 3430,
+          "peak": 64189,
+          "peak_block": 4096
+        },
+        "scenario_audio": {
+          "ns": 3255.1,
+          "fail_ppm": 716,
+          "peak": 65367,
+          "peak_block": 8192
+        },
+        "scenario_task": {
+          "ns": 6340.42,
+          "fail_ppm": 753,
+          "peak": 60867,
+          "peak_block": 2048
+        },
+        "scenario_stream": {
+          "ns": 7794.77,
+          "fail_ppm": 39772,
+          "peak": 63652,
+          "peak_block": 4096
+        },
+        "scenario_mixed": {
+          "ns": 7856.36,
+          "fail_ppm": 10902,
+          "peak": 63347,
+          "peak_block": 2048
+        }
+      },
+      "smoke_pass": 1
+    },
+    "bitmap|65536|0": {
+      "impl": "bitmap",
+      "pool": 65536,
+      "external": 0,
+      "thr_mixed_ns": 5807.15,
+      "thr_ops": 100000,
+      "thr_fail": 0,
+      "thr_corrupt": 0,
+      "fixed": {
+        "16": 2814.84,
+        "32": 2829.71,
+        "64": 2858.58,
+        "128": 2914.43,
+        "256": 3028.1,
+        "1024": 3559.89
+      },
+      "scale": {
+        "8": 5470.8,
+        "16": 5479.0,
+        "32": 5480.33,
+        "64": 5487.73,
+        "128": 5510.13,
+        "256": 0.0
+      },
+      "lat": {
+        "p50_cyc": 5970.2380952380945,
+        "p90_cyc": 6565.47619047619,
+        "p99_cyc": 7005.95238095238,
+        "p999_cyc": 8767.857142857141,
+        "max_cyc": 8767.857142857141
+      },
+      "cap": {
+        "largest": 64496,
+        "largest_pct": 98.4,
+        "fill16": 42992,
+        "fill24": 48360,
+        "fill32": 51584,
+        "fill32_pct": 78.7
+      },
+      "min": {
+        "min_alloc": 1,
+        "bs1": 8,
+        "bs8": 8,
+        "bs16": 16,
+        "bs32": 32,
+        "bs64": 64,
+        "ovh_min": 0,
+        "ovh_max": 7
+      },
+      "stress": {
+        "ops": 375000,
+        "total_ns": 2284156000,
+        "ns": 6091.082666666666,
+        "corrupt": 0,
+        "fail_ppm": 186,
+        "peak": 53889,
+        "pass": 1
+      },
+      "stab": {
+        "w": [
+          174862000,
+          174843000,
+          174639000,
+          175190000,
+          175222000,
+          175147000
+        ],
+        "drift": 1.0,
+        "leak": 0,
+        "w_avail": [
+          64504,
+          64504,
+          64504,
+          64504,
+          64504,
+          64504
+        ]
+      },
+      "frag": {
+        "first_blocks": 450,
+        "first_bytes": 59392,
+        "refill_bytes": 28808,
+        "largest_after_holes": 16192,
+        "largest_pct": 24.7
+      },
+      "scen": {
+        "scenario_proto": {
+          "ns": 11906.05,
+          "fail_ppm": 0,
+          "peak": 1953,
+          "peak_block": 128
+        },
+        "scenario_gui": {
+          "ns": 30905.94,
+          "fail_ppm": 18786,
+          "peak": 60212,
+          "peak_block": 512
+        },
+        "scenario_sensor": {
+          "ns": 11675.45,
+          "fail_ppm": 0,
+          "peak": 730,
+          "peak_block": 96
+        },
+        "scenario_json": {
+          "ns": 12386.67,
+          "fail_ppm": 0,
+          "peak": 10579,
+          "peak_block": 1024
+        },
+        "scenario_log": {
+          "ns": 33444.2,
+          "fail_ppm": 3060,
+          "peak": 62042,
+          "peak_block": 4096
+        },
+        "scenario_audio": {
+          "ns": 7942.4,
+          "fail_ppm": 783,
+          "peak": 64419,
+          "peak_block": 8192
+        },
+        "scenario_task": {
+          "ns": 7007.78,
+          "fail_ppm": 3573,
+          "peak": 59380,
+          "peak_block": 2048
+        },
+        "scenario_stream": {
+          "ns": 26664.15,
+          "fail_ppm": 41484,
+          "peak": 61665,
+          "peak_block": 4096
+        },
+        "scenario_mixed": {
+          "ns": 13940.81,
+          "fail_ppm": 15287,
+          "peak": 61551,
+          "peak_block": 2048
+        }
+      },
+      "smoke_pass": 1
+    },
+    "halfit|65536|0": {
+      "impl": "halfit",
+      "pool": 65536,
+      "external": 0,
+      "thr_mixed_ns": 6097.83,
+      "thr_ops": 100000,
+      "thr_fail": 240,
+      "thr_corrupt": 0,
+      "fixed": {
+        "16": 3095.05,
+        "32": 3095.05,
+        "64": 3095.05,
+        "128": 3095.05,
+        "256": 3090.77,
+        "1024": 0.0
+      },
+      "scale": {
+        "8": 5133.66,
+        "16": 5020.66,
+        "32": 4897.33,
+        "64": 4740.33,
+        "128": 4650.46,
+        "256": 0.0
+      },
+      "lat": {
+        "p50_cyc": 3434.523809523809,
+        "p90_cyc": 4619.047619047618,
+        "p99_cyc": 5005.952380952381,
+        "p999_cyc": 7142.857142857142,
+        "max_cyc": 7142.857142857142
+      },
+      "cap": {
+        "largest": 32760,
+        "largest_pct": 49.9,
+        "fill16": 32672,
+        "fill24": 49008,
+        "fill32": 32672,
+        "fill32_pct": 49.8
+      },
+      "min": {
+        "min_alloc": 1,
+        "bs1": 8,
+        "bs8": 8,
+        "bs16": 24,
+        "bs32": 56,
+        "bs64": 120,
+        "ovh_min": 0,
+        "ovh_max": 63
+      },
+      "stress": {
+        "ops": 375000,
+        "total_ns": 1890790000,
+        "ns": 5042.106666666667,
+        "corrupt": 0,
+        "fail_ppm": 1112632,
+        "peak": 1630,
+        "pass": 1
+      },
+      "stab": {
+        "w": [
+          144547000,
+          144556000,
+          144677000,
+          144593000,
+          144542000,
+          144678000
+        ],
+        "drift": 1.0,
+        "leak": 0,
+        "w_avail": [
+          1848,
+          1848,
+          1848,
+          1848,
+          1848,
+          1848
+        ]
+      },
+      "frag": {
+        "first_blocks": 10,
+        "first_bytes": 1260,
+        "refill_bytes": 641,
+        "largest_after_holes": 248,
+        "largest_pct": 0.3
+      },
+      "scen": {
+        "scenario_proto": {
+          "ns": 10435.1,
+          "fail_ppm": 104940,
+          "peak": 1253,
+          "peak_block": 128
+        },
+        "scenario_gui": {
+          "ns": 4315.48,
+          "fail_ppm": 850970,
+          "peak": 1571,
+          "peak_block": 487
+        },
+        "scenario_sensor": {
+          "ns": 10874.77,
+          "fail_ppm": 0,
+          "peak": 730,
+          "peak_block": 96
+        },
+        "scenario_json": {
+          "ns": 8008.7,
+          "fail_ppm": 506420,
+          "peak": 1721,
+          "peak_block": 1016
+        },
+        "scenario_log": {
+          "ns": 4957.15,
+          "fail_ppm": 825585,
+          "peak": 1674,
+          "peak_block": 991
+        },
+        "scenario_audio": {
+          "ns": 3338.4,
+          "fail_ppm": 1000000,
+          "peak": 0,
+          "peak_block": 0
+        },
+        "scenario_task": {
+          "ns": 3540.95,
+          "fail_ppm": 915540,
+          "peak": 1510,
+          "peak_block": 1016
+        },
+        "scenario_stream": {
+          "ns": 5005.45,
+          "fail_ppm": 729032,
+          "peak": 1653,
+          "peak_block": 998
+        },
+        "scenario_mixed": {
+          "ns": 4516.51,
+          "fail_ppm": 724307,
+          "peak": 1633,
+          "peak_block": 992
+        }
+      },
+      "smoke_pass": 1
+    },
+    "rtthread|65536|0": {
+      "impl": "rtthread",
+      "pool": 65536,
+      "external": 0,
+      "thr_mixed_ns": 5268.19,
+      "thr_ops": 100000,
+      "thr_fail": 0,
+      "thr_corrupt": 0,
+      "fixed": {
+        "16": 2681.73,
+        "32": 2681.73,
+        "64": 2681.73,
+        "128": 2681.73,
+        "256": 2681.73,
+        "1024": 2680.98
+      },
+      "scale": {
+        "8": 4141.86,
+        "16": 4322.4,
+        "32": 4624.66,
+        "64": 5255.93,
+        "128": 6437.66,
+        "256": 0.0
+      },
+      "lat": {
+        "p50_cyc": 4517.857142857142,
+        "p90_cyc": 11029.761904761903,
+        "p99_cyc": 13267.857142857141,
+        "p999_cyc": 14142.857142857141,
+        "max_cyc": 14142.857142857141
+      },
+      "cap": {
+        "largest": 65524,
+        "largest_pct": 99.9,
+        "fill16": 37440,
+        "fill24": 43680,
+        "fill32": 47648,
+        "fill32_pct": 72.7
+      },
+      "min": {
+        "min_alloc": 1,
+        "bs1": 0,
+        "bs8": 0,
+        "bs16": 0,
+        "bs32": 0,
+        "bs64": 0,
+        "ovh_min": -1,
+        "ovh_max": 0
+      },
+      "stress": {
+        "ops": 375000,
+        "total_ns": 1861574000,
+        "ns": 4964.1973333333335,
+        "corrupt": 0,
+        "fail_ppm": 5,
+        "peak": 58394,
+        "pass": 1
+      },
+      "stab": {
+        "w": [
+          158996000,
+          159594000,
+          158411000,
+          158281000,
+          158428000,
+          158723000
+        ],
+        "drift": 0.99,
+        "leak": 0,
+        "w_avail": [
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536
+        ]
+      },
+      "frag": {
+        "first_blocks": 450,
+        "first_bytes": 59392,
+        "refill_bytes": 32191,
+        "largest_after_holes": 16408,
+        "largest_pct": 25.0
+      },
+      "scen": {
+        "scenario_proto": {
+          "ns": 9905.68,
+          "fail_ppm": 0,
+          "peak": 1953,
+          "peak_block": 128
+        },
+        "scenario_gui": {
+          "ns": 11305.37,
+          "fail_ppm": 17806,
+          "peak": 61207,
+          "peak_block": 512
+        },
+        "scenario_sensor": {
+          "ns": 9094.94,
+          "fail_ppm": 0,
+          "peak": 730,
+          "peak_block": 96
+        },
+        "scenario_json": {
+          "ns": 9723.97,
+          "fail_ppm": 0,
+          "peak": 10579,
+          "peak_block": 1024
+        },
+        "scenario_log": {
+          "ns": 7655.36,
+          "fail_ppm": 3280,
+          "peak": 63859,
+          "peak_block": 4096
+        },
+        "scenario_audio": {
+          "ns": 2873.73,
+          "fail_ppm": 733,
+          "peak": 65439,
+          "peak_block": 8192
+        },
+        "scenario_task": {
+          "ns": 4545.2,
+          "fail_ppm": 1833,
+          "peak": 60407,
+          "peak_block": 2048
+        },
+        "scenario_stream": {
+          "ns": 8408.56,
+          "fail_ppm": 41036,
+          "peak": 63013,
+          "peak_block": 4096
+        },
+        "scenario_mixed": {
+          "ns": 6445.19,
+          "fail_ppm": 13370,
+          "peak": 62127,
+          "peak_block": 2048
+        }
+      },
+      "smoke_pass": 1
+    },
+    "rtthread_of|65536|0": {
+      "impl": "rtthread_of",
+      "pool": 65536,
+      "external": 0,
+      "thr_mixed_ns": 5234.93,
+      "thr_ops": 100000,
+      "thr_fail": 0,
+      "thr_corrupt": 0,
+      "fixed": {
+        "16": 1537.94,
+        "32": 1537.94,
+        "64": 1537.95,
+        "128": 1537.94,
+        "256": 1537.94,
+        "1024": 1521.95
+      },
+      "scale": {
+        "8": 4410.6,
+        "16": 4500.0,
+        "32": 4697.6,
+        "64": 5092.53,
+        "128": 5927.4,
+        "256": 0.0
+      },
+      "lat": {
+        "p50_cyc": 4476.190476190475,
+        "p90_cyc": 8863.095238095237,
+        "p99_cyc": 10577.38095238095,
+        "p999_cyc": 11374.999999999998,
+        "max_cyc": 11374.999999999998
+      },
+      "cap": {
+        "largest": 65456,
+        "largest_pct": 99.8,
+        "fill16": 37408,
+        "fill24": 43632,
+        "fill32": 47584,
+        "fill32_pct": 72.6
+      },
+      "min": {
+        "min_alloc": 1,
+        "bs1": 0,
+        "bs8": 0,
+        "bs16": 0,
+        "bs32": 0,
+        "bs64": 0,
+        "ovh_min": -1,
+        "ovh_max": 0
+      },
+      "stress": {
+        "ops": 375000,
+        "total_ns": 1911757000,
+        "ns": 5098.018666666667,
+        "corrupt": 0,
+        "fail_ppm": 10,
+        "peak": 58394,
+        "pass": 1
+      },
+      "stab": {
+        "w": [
+          157462000,
+          157455000,
+          157400000,
+          157058000,
+          156925000,
+          157602000
+        ],
+        "drift": 1.0,
+        "leak": 0,
+        "w_avail": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "frag": {
+        "first_blocks": 450,
+        "first_bytes": 59392,
+        "refill_bytes": 32013,
+        "largest_after_holes": 16408,
+        "largest_pct": 25.0
+      },
+      "scen": {
+        "scenario_proto": {
+          "ns": 10112.5,
+          "fail_ppm": 0,
+          "peak": 1953,
+          "peak_block": 128
+        },
+        "scenario_gui": {
+          "ns": 12147.46,
+          "fail_ppm": 14010,
+          "peak": 60384,
+          "peak_block": 512
+        },
+        "scenario_sensor": {
+          "ns": 9579.57,
+          "fail_ppm": 0,
+          "peak": 730,
+          "peak_block": 96
+        },
+        "scenario_json": {
+          "ns": 10102.5,
+          "fail_ppm": 0,
+          "peak": 10579,
+          "peak_block": 1024
+        },
+        "scenario_log": {
+          "ns": 6456.8,
+          "fail_ppm": 1815,
+          "peak": 63027,
+          "peak_block": 4096
+        },
+        "scenario_audio": {
+          "ns": 3402.53,
+          "fail_ppm": 1083,
+          "peak": 61574,
+          "peak_block": 8192
+        },
+        "scenario_task": {
+          "ns": 5382.78,
+          "fail_ppm": 2033,
+          "peak": 60093,
+          "peak_block": 2048
+        },
+        "scenario_stream": {
+          "ns": 8342.2,
+          "fail_ppm": 36352,
+          "peak": 62399,
+          "peak_block": 4096
+        },
+        "scenario_mixed": {
+          "ns": 7284.94,
+          "fail_ppm": 11532,
+          "peak": 61880,
+          "peak_block": 2048
+        }
+      },
+      "smoke_pass": 1
+    },
+    "buddy|65536|0": {
+      "impl": "buddy",
+      "pool": 65536,
+      "external": 0,
+      "thr_mixed_ns": 6126.06,
+      "thr_ops": 100000,
+      "thr_fail": 88,
+      "thr_corrupt": 0,
+      "fixed": {
+        "16": 2902.34,
+        "32": 2978.98,
+        "64": 3024.18,
+        "128": 3063.24,
+        "256": 3100.25,
+        "1024": 0.0
+      },
+      "scale": {
+        "8": 5277.0,
+        "16": 5206.93,
+        "32": 5230.8,
+        "64": 5315.13,
+        "128": 5407.8,
+        "256": 0.0
+      },
+      "lat": {
+        "p50_cyc": 4386.9047619047615,
+        "p90_cyc": 4630.952380952381,
+        "p99_cyc": 5089.285714285714,
+        "p999_cyc": 5815.47619047619,
+        "max_cyc": 5815.47619047619
+      },
+      "cap": {
+        "largest": 32752,
+        "largest_pct": 49.9,
+        "fill16": 32560,
+        "fill24": 24408,
+        "fill32": 32544,
+        "fill32_pct": 49.6
+      },
+      "min": {
+        "min_alloc": 1,
+        "bs1": 16,
+        "bs8": 16,
+        "bs16": 16,
+        "bs32": 48,
+        "bs64": 112,
+        "ovh_min": 0,
+        "ovh_max": 63
+      },
+      "stress": {
+        "ops": 375000,
+        "total_ns": 2029472000,
+        "ns": 5411.925333333334,
+        "corrupt": 0,
+        "fail_ppm": 812816,
+        "peak": 1306,
+        "pass": 1
+      },
+      "stab": {
+        "w": [
+          162456000,
+          162353000,
+          162218000,
+          162184000,
+          162201000,
+          162179000
+        ],
+        "drift": 0.99,
+        "leak": 0,
+        "w_avail": [
+          1632,
+          1632,
+          1632,
+          1632,
+          1632,
+          1632
+        ]
+      },
+      "frag": {
+        "first_blocks": 6,
+        "first_bytes": 728,
+        "refill_bytes": 559,
+        "largest_after_holes": 496,
+        "largest_pct": 0.7
+      },
+      "scen": {
+        "scenario_proto": {
+          "ns": 9948.71,
+          "fail_ppm": 189823,
+          "peak": 1079,
+          "peak_block": 128
+        },
+        "scenario_gui": {
+          "ns": 5206.25,
+          "fail_ppm": 851810,
+          "peak": 1241,
+          "peak_block": 400
+        },
+        "scenario_sensor": {
+          "ns": 10847.34,
+          "fail_ppm": 0,
+          "peak": 730,
+          "peak_block": 96
+        },
+        "scenario_json": {
+          "ns": 8234.29,
+          "fail_ppm": 550270,
+          "peak": 1486,
+          "peak_block": 1008
+        },
+        "scenario_log": {
+          "ns": 5830.16,
+          "fail_ppm": 810210,
+          "peak": 1362,
+          "peak_block": 481
+        },
+        "scenario_audio": {
+          "ns": 3966.33,
+          "fail_ppm": 1000000,
+          "peak": 0,
+          "peak_block": 0
+        },
+        "scenario_task": {
+          "ns": 4223.04,
+          "fail_ppm": 899286,
+          "peak": 1496,
+          "peak_block": 1007
+        },
+        "scenario_stream": {
+          "ns": 5841.75,
+          "fail_ppm": 716908,
+          "peak": 1304,
+          "peak_block": 923
+        },
+        "scenario_mixed": {
+          "ns": 5308.63,
+          "fail_ppm": 734197,
+          "peak": 1374,
+          "peak_block": 856
+        }
+      },
+      "smoke_pass": 1
+    },
+    "libc|65536|0": {
+      "impl": "libc",
+      "pool": 65536,
+      "external": 0,
+      "thr_mixed_ns": 7187.41,
+      "thr_ops": 100000,
+      "thr_fail": 200000,
+      "thr_corrupt": 0,
+      "fixed": {
+        "16": 0.0,
+        "32": 0.0,
+        "64": 0.0,
+        "128": 0.0,
+        "256": 0.0,
+        "1024": 0.0
+      },
+      "scale": {
+        "8": 7156.93,
+        "16": 7153.8,
+        "32": 7153.4,
+        "64": 7152.6,
+        "128": 7151.06,
+        "256": 0.0
+      },
+      "lat": {
+        "p50_cyc": 5583.333333333333,
+        "p90_cyc": 5595.2380952380945,
+        "p99_cyc": 5601.190476190475,
+        "p999_cyc": 5601.190476190475,
+        "max_cyc": 5601.190476190475
+      },
+      "cap": {
+        "largest": 12,
+        "largest_pct": 0.0,
+        "fill16": 0,
+        "fill24": 0,
+        "fill32": 0,
+        "fill32_pct": 0.0
+      },
+      "min": {
+        "min_alloc": 1,
+        "bs1": 0,
+        "bs8": 0,
+        "bs16": 0,
+        "bs32": 0,
+        "bs64": 0,
+        "ovh_min": -1,
+        "ovh_max": 0
+      },
+      "stress": {
+        "ops": 375000,
+        "total_ns": 2668246000,
+        "ns": 7115.322666666667,
+        "corrupt": 0,
+        "fail_ppm": 1927114,
+        "peak": 12,
+        "pass": 1
+      },
+      "stab": {
+        "w": [
+          216200000,
+          216230000,
+          216226000,
+          216218000,
+          216231000,
+          216216000
+        ],
+        "drift": 1.0,
+        "leak": 0,
+        "w_avail": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "frag": {
+        "first_blocks": 0,
+        "first_bytes": 0,
+        "refill_bytes": 0,
+        "largest_after_holes": 12,
+        "largest_pct": 0.0
+      },
+      "scen": {
+        "scenario_proto": {
+          "ns": 7239.82,
+          "fail_ppm": 1000000,
+          "peak": 0,
+          "peak_block": 0
+        },
+        "scenario_gui": {
+          "ns": 6650.64,
+          "fail_ppm": 1000000,
+          "peak": 0,
+          "peak_block": 0
+        },
+        "scenario_sensor": {
+          "ns": 7230.65,
+          "fail_ppm": 1000000,
+          "peak": 0,
+          "peak_block": 0
+        },
+        "scenario_json": {
+          "ns": 7339.45,
+          "fail_ppm": 1000000,
+          "peak": 0,
+          "peak_block": 0
+        },
+        "scenario_log": {
+          "ns": 7435.07,
+          "fail_ppm": 1000000,
+          "peak": 0,
+          "peak_block": 0
+        },
+        "scenario_audio": {
+          "ns": 6000.11,
+          "fail_ppm": 1000000,
+          "peak": 0,
+          "peak_block": 0
+        },
+        "scenario_task": {
+          "ns": 5880.43,
+          "fail_ppm": 1000000,
+          "peak": 0,
+          "peak_block": 0
+        },
+        "scenario_stream": {
+          "ns": 7428.72,
+          "fail_ppm": 1000000,
+          "peak": 0,
+          "peak_block": 0
+        },
+        "scenario_mixed": {
+          "ns": 6530.92,
+          "fail_ppm": 1000000,
+          "peak": 0,
+          "peak_block": 0
+        }
+      },
+      "smoke_pass": 0
+    },
+    "fr5|65536|0": {
+      "impl": "fr5",
+      "pool": 65536,
+      "external": 0,
+      "thr_mixed_ns": 4813.73,
+      "thr_ops": 100000,
+      "thr_fail": 0,
+      "thr_corrupt": 0,
+      "fixed": {
+        "16": 1272.32,
+        "32": 1272.32,
+        "64": 1272.32,
+        "128": 1272.31,
+        "256": 1272.31,
+        "1024": 1272.31
+      },
+      "scale": {
+        "8": 4339.06,
+        "16": 4371.4,
+        "32": 4446.26,
+        "64": 4552.13,
+        "128": 4790.46,
+        "256": 0.0
+      },
+      "lat": {
+        "p50_cyc": 4363.095238095238,
+        "p90_cyc": 5517.857142857142,
+        "p99_cyc": 7077.380952380951,
+        "p999_cyc": 8124.999999999999,
+        "max_cyc": 8124.999999999999
+      },
+      "cap": {
+        "largest": 65520,
+        "largest_pct": 99.9,
+        "fill16": 43680,
+        "fill24": 49128,
+        "fill32": 52416,
+        "fill32_pct": 79.9
+      },
+      "min": {
+        "min_alloc": 1,
+        "bs1": 0,
+        "bs8": 0,
+        "bs16": 0,
+        "bs32": 0,
+        "bs64": 0,
+        "ovh_min": -1,
+        "ovh_max": 0
+      },
+      "stress": {
+        "ops": 375000,
+        "total_ns": 1815131000,
+        "ns": 4840.349333333334,
+        "corrupt": 0,
+        "fail_ppm": 8,
+        "peak": 58394,
+        "pass": 1
+      },
+      "stab": {
+        "w": [
+          144268000,
+          144254000,
+          144366000,
+          145104000,
+          144750000,
+          145236000
+        ],
+        "drift": 1.0,
+        "leak": 0,
+        "w_avail": [
+          65528,
+          65528,
+          65528,
+          65528,
+          65528,
+          65528
+        ]
+      },
+      "frag": {
+        "first_blocks": 456,
+        "first_bytes": 60253,
+        "refill_bytes": 33173,
+        "largest_after_holes": 16416,
+        "largest_pct": 25.0
+      },
+      "scen": {
+        "scenario_proto": {
+          "ns": 9562.71,
+          "fail_ppm": 0,
+          "peak": 1953,
+          "peak_block": 128
+        },
+        "scenario_gui": {
+          "ns": 6870.53,
+          "fail_ppm": 13253,
+          "peak": 61094,
+          "peak_block": 512
+        },
+        "scenario_sensor": {
+          "ns": 9197.14,
+          "fail_ppm": 0,
+          "peak": 730,
+          "peak_block": 96
+        },
+        "scenario_json": {
+          "ns": 9709.81,
+          "fail_ppm": 0,
+          "peak": 10579,
+          "peak_block": 1024
+        },
+        "scenario_log": {
+          "ns": 3517.28,
+          "fail_ppm": 2000,
+          "peak": 63213,
+          "peak_block": 4096
+        },
+        "scenario_audio": {
+          "ns": 3021.8,
+          "fail_ppm": 950,
+          "peak": 60792,
+          "peak_block": 8192
+        },
+        "scenario_task": {
+          "ns": 10342.74,
+          "fail_ppm": 973,
+          "peak": 61383,
+          "peak_block": 2048
+        },
+        "scenario_stream": {
+          "ns": 5799.98,
+          "fail_ppm": 36228,
+          "peak": 62598,
+          "peak_block": 4096
+        },
+        "scenario_mixed": {
+          "ns": 7431.39,
+          "fail_ppm": 10725,
+          "peak": 62264,
+          "peak_block": 2048
+        }
+      },
+      "smoke_pass": 1
+    }
+  },
+  "rows": [
+    {
+      "platform": "ESP32-S31-N16R16V",
+      "dataset": "fresh-2026-12-26",
+      "impl": "tlsf_v2",
+      "pool_bytes": 65536,
+      "external_ram": 0,
+      "mixed_ns_per_op": 1788.39,
+      "fixed32_ns_per_pair": 982.33,
+      "p50_ns": 1353.12,
+      "p99_ns": 2715.62,
+      "largest_pct": 96.8,
+      "fill32_pct": 79.9,
+      "fragment_refill_bytes": 34090,
+      "fragment_largest_bytes": 16376,
+      "stability_drift_x": 0.99,
+      "stability_end_leak_bytes": 0,
+      "stress_ops": 375000,
+      "stress_ns_per_op": 1844.76,
+      "stress_fail_ppm": 48,
+      "stress_corrupt": 0,
+      "smoke_pass": 1
+    },
+    {
+      "platform": "ESP32-S31-N16R16V",
+      "dataset": "fresh-2026-12-26",
+      "impl": "rtthread",
+      "pool_bytes": 65536,
+      "external_ram": 0,
+      "mixed_ns_per_op": 1864.82,
+      "fixed32_ns_per_pair": 880.33,
+      "p50_ns": 1340.62,
+      "p99_ns": 5021.88,
+      "largest_pct": 99.9,
+      "fill32_pct": 72.7,
+      "fragment_refill_bytes": 32191,
+      "fragment_largest_bytes": 16408,
+      "stability_drift_x": 0.99,
+      "stability_end_leak_bytes": 0,
+      "stress_ops": 375000,
+      "stress_ns_per_op": 1752.17,
+      "stress_fail_ppm": 5,
+      "stress_corrupt": 0,
+      "smoke_pass": 1
+    },
+    {
+      "platform": "ESP32-S31-N16R16V",
+      "dataset": "fresh-2026-12-26",
+      "impl": "rtthread_of",
+      "pool_bytes": 65536,
+      "external_ram": 0,
+      "mixed_ns_per_op": 1893.52,
+      "fixed32_ns_per_pair": 548.95,
+      "p50_ns": 1434.38,
+      "p99_ns": 4396.88,
+      "largest_pct": 99.8,
+      "fill32_pct": 72.6,
+      "fragment_refill_bytes": 32013,
+      "fragment_largest_bytes": 16408,
+      "stability_drift_x": 0.99,
+      "stability_end_leak_bytes": 0,
+      "stress_ops": 375000,
+      "stress_ns_per_op": 1813.95,
+      "stress_fail_ppm": 16,
+      "stress_corrupt": 0,
+      "smoke_pass": 1
+    },
+    {
+      "platform": "ESP32-S31-N16R16V",
+      "dataset": "fresh-2026-12-26",
+      "impl": "bitmap",
+      "pool_bytes": 65536,
+      "external_ram": 0,
+      "mixed_ns_per_op": 1911.94,
+      "fixed32_ns_per_pair": 962.16,
+      "p50_ns": 1000.0,
+      "p99_ns": 2559.38,
+      "largest_pct": 98.4,
+      "fill32_pct": 78.7,
+      "fragment_refill_bytes": 28808,
+      "fragment_largest_bytes": 16192,
+      "stability_drift_x": 1.0,
+      "stability_end_leak_bytes": 0,
+      "stress_ops": 375000,
+      "stress_ns_per_op": 2022.55,
+      "stress_fail_ppm": 120,
+      "stress_corrupt": 0,
+      "smoke_pass": 1
+    },
+    {
+      "platform": "ESP32-S31-N16R16V",
+      "dataset": "fresh-2026-12-26",
+      "impl": "seg",
+      "pool_bytes": 65536,
+      "external_ram": 0,
+      "mixed_ns_per_op": 1980.97,
+      "fixed32_ns_per_pair": 1414.86,
+      "p50_ns": 1537.5,
+      "p99_ns": 3040.62,
+      "largest_pct": 98.1,
+      "fill32_pct": 65.3,
+      "fragment_refill_bytes": 31576,
+      "fragment_largest_bytes": 15756,
+      "stability_drift_x": 1.0,
+      "stability_end_leak_bytes": 0,
+      "stress_ops": 375000,
+      "stress_ns_per_op": 2004.87,
+      "stress_fail_ppm": 16,
+      "stress_corrupt": 0,
+      "smoke_pass": 1
+    },
+    {
+      "platform": "ESP32-S31-N16R16V",
+      "dataset": "fresh-2026-12-26",
+      "impl": "chain",
+      "pool_bytes": 65536,
+      "external_ram": 0,
+      "mixed_ns_per_op": 2019.54,
+      "fixed32_ns_per_pair": 1064.52,
+      "p50_ns": 1434.38,
+      "p99_ns": 3203.12,
+      "largest_pct": 99.9,
+      "fill32_pct": 66.6,
+      "fragment_refill_bytes": 31604,
+      "fragment_largest_bytes": 16236,
+      "stability_drift_x": 1.0,
+      "stability_end_leak_bytes": 0,
+      "stress_ops": 375000,
+      "stress_ns_per_op": 2019.71,
+      "stress_fail_ppm": 10,
+      "stress_corrupt": 0,
+      "smoke_pass": 1
+    },
+    {
+      "platform": "ESP32-S31-N16R16V",
+      "dataset": "fresh-2026-12-26",
+      "impl": "halfit",
+      "pool_bytes": 65536,
+      "external_ram": 0,
+      "mixed_ns_per_op": 2179.56,
+      "fixed32_ns_per_pair": 1009.83,
+      "p50_ns": 1062.5,
+      "p99_ns": 2050.0,
+      "largest_pct": 49.9,
+      "fill32_pct": 49.8,
+      "fragment_refill_bytes": 641,
+      "fragment_largest_bytes": 248,
+      "stability_drift_x": 1.0,
+      "stability_end_leak_bytes": 0,
+      "stress_ops": 375000,
+      "stress_ns_per_op": 1697.25,
+      "stress_fail_ppm": 1112632,
+      "stress_corrupt": 0,
+      "smoke_pass": 1
+    },
+    {
+      "platform": "ESP32-S31-N16R16V",
+      "dataset": "fresh-2026-12-26",
+      "impl": "tlsf_of",
+      "pool_bytes": 65536,
+      "external_ram": 0,
+      "mixed_ns_per_op": 2631.06,
+      "fixed32_ns_per_pair": 2256.31,
+      "p50_ns": 1853.12,
+      "p99_ns": 4212.5,
+      "largest_pct": 96.8,
+      "fill32_pct": 87.6,
+      "fragment_refill_bytes": 36446,
+      "fragment_largest_bytes": 15872,
+      "stability_drift_x": 1.0,
+      "stability_end_leak_bytes": 0,
+      "stress_ops": 375000,
+      "stress_ns_per_op": 2675.9,
+      "stress_fail_ppm": 10,
+      "stress_corrupt": 0,
+      "smoke_pass": 1
+    },
+    {
+      "platform": "ESP32-S31-N16R16V",
+      "dataset": "fresh-2026-12-26",
+      "impl": "multiheap",
+      "pool_bytes": 65536,
+      "external_ram": 0,
+      "mixed_ns_per_op": 3172.34,
+      "fixed32_ns_per_pair": 3293.54,
+      "p50_ns": 2312.5,
+      "p99_ns": 5000.0,
+      "largest_pct": 96.8,
+      "fill32_pct": 87.7,
+      "fragment_refill_bytes": 36508,
+      "fragment_largest_bytes": 15872,
+      "stability_drift_x": 1.0,
+      "stability_end_leak_bytes": 0,
+      "stress_ops": 375000,
+      "stress_ns_per_op": 3215.57,
+      "stress_fail_ppm": 8,
+      "stress_corrupt": 0,
+      "smoke_pass": 1
+    },
+    {
+      "platform": "ESP32-S31-N16R16V",
+      "dataset": "fresh-2026-12-26",
+      "impl": "fr5",
+      "pool_bytes": 65536,
+      "external_ram": 0,
+      "mixed_ns_per_op": 3172.5,
+      "fixed32_ns_per_pair": 3021.91,
+      "p50_ns": 2634.38,
+      "p99_ns": 5396.88,
+      "largest_pct": 99.9,
+      "fill32_pct": 79.9,
+      "fragment_refill_bytes": 33173,
+      "fragment_largest_bytes": 16416,
+      "stability_drift_x": 1.0,
+      "stability_end_leak_bytes": 0,
+      "stress_ops": 375000,
+      "stress_ns_per_op": 3142.97,
+      "stress_fail_ppm": 8,
+      "stress_corrupt": 0,
+      "smoke_pass": 1
+    },
+    {
+      "platform": "ESP32-S31-N16R16V",
+      "dataset": "fresh-2026-12-26",
+      "impl": "fr4_64",
+      "pool_bytes": 65536,
+      "external_ram": 0,
+      "mixed_ns_per_op": 3180.37,
+      "fixed32_ns_per_pair": 3057.74,
+      "p50_ns": 2634.38,
+      "p99_ns": 5396.88,
+      "largest_pct": 99.9,
+      "fill32_pct": 79.9,
+      "fragment_refill_bytes": 33173,
+      "fragment_largest_bytes": 16416,
+      "stability_drift_x": 1.0,
+      "stability_end_leak_bytes": 0,
+      "stress_ops": 375000,
+      "stress_ns_per_op": 3150.21,
+      "stress_fail_ppm": 5,
+      "stress_corrupt": 0,
+      "smoke_pass": 1
+    },
+    {
+      "platform": "ESP32-S31-N16R16V",
+      "dataset": "fresh-2026-12-26",
+      "impl": "libc",
+      "pool_bytes": 65536,
+      "external_ram": 0,
+      "mixed_ns_per_op": 4215.67,
+      "fixed32_ns_per_pair": 4774.96,
+      "p50_ns": 3243.75,
+      "p99_ns": 6421.88,
+      "largest_pct": 100.0,
+      "fill32_pct": 200.0,
+      "fragment_refill_bytes": 0,
+      "fragment_largest_bytes": 65536,
+      "stability_drift_x": 1.0,
+      "stability_end_leak_bytes": 0,
+      "stress_ops": 375000,
+      "stress_ns_per_op": 4215.56,
+      "stress_fail_ppm": 0,
+      "stress_corrupt": 0,
+      "smoke_pass": 1
+    },
+    {
+      "platform": "ESP32-S31-N16R16V",
+      "dataset": "fresh-2026-12-26",
+      "impl": "memsuite",
+      "pool_bytes": 65536,
+      "external_ram": 0,
+      "mixed_ns_per_op": 5978.67,
+      "fixed32_ns_per_pair": 1341.18,
+      "p50_ns": 4265.62,
+      "p99_ns": 14400.0,
+      "largest_pct": 6.2,
+      "fill32_pct": 23.5,
+      "fragment_refill_bytes": 10499,
+      "fragment_largest_bytes": 512,
+      "stability_drift_x": 1.0,
+      "stability_end_leak_bytes": 0,
+      "stress_ops": 375000,
+      "stress_ns_per_op": 5304.93,
+      "stress_fail_ppm": 216962,
+      "stress_corrupt": 0,
+      "smoke_pass": 0
+    },
+    {
+      "platform": "ESP32-S3-N16R8",
+      "dataset": "reference-2026-12-22",
+      "impl": "rtthread",
+      "pool_bytes": 65536,
+      "external_ram": 0,
+      "mixed_ns_per_op": 4603.74,
+      "fixed32_ns_per_pair": 2251.93,
+      "p50_ns": 3131.25,
+      "p99_ns": 11593.75,
+      "largest_pct": 99.9,
+      "fill32_pct": 72.7,
+      "fragment_refill_bytes": 32191,
+      "fragment_largest_bytes": 16408,
+      "stability_drift_x": 0.99,
+      "stability_end_leak_bytes": 0,
+      "stress_ops": 375000,
+      "stress_ns_per_op": 4477.04,
+      "stress_fail_ppm": 8,
+      "stress_corrupt": 0,
+      "smoke_pass": 1
+    },
+    {
+      "platform": "ESP32-S3-N16R8",
+      "dataset": "reference-2026-12-22",
+      "impl": "rtthread_of",
+      "pool_bytes": 65536,
+      "external_ram": 0,
+      "mixed_ns_per_op": 4613.56,
+      "fixed32_ns_per_pair": 1455.98,
+      "p50_ns": 3312.5,
+      "p99_ns": 8568.75,
+      "largest_pct": 99.8,
+      "fill32_pct": 72.6,
+      "fragment_refill_bytes": 32013,
+      "fragment_largest_bytes": 16408,
+      "stability_drift_x": 0.99,
+      "stability_end_leak_bytes": 0,
+      "stress_ops": 375000,
+      "stress_ns_per_op": 4750.91,
+      "stress_fail_ppm": 16,
+      "stress_corrupt": 0,
+      "smoke_pass": 1
+    },
+    {
+      "platform": "ESP32-S3-N16R8",
+      "dataset": "reference-2026-12-22",
+      "impl": "tlsf_v2",
+      "pool_bytes": 65536,
+      "external_ram": 0,
+      "mixed_ns_per_op": 4641.64,
+      "fixed32_ns_per_pair": 2880.18,
+      "p50_ns": 3481.25,
+      "p99_ns": 6056.25,
+      "largest_pct": 96.8,
+      "fill32_pct": 79.9,
+      "fragment_refill_bytes": 34090,
+      "fragment_largest_bytes": 16376,
+      "stability_drift_x": 0.98,
+      "stability_end_leak_bytes": 0,
+      "stress_ops": 375000,
+      "stress_ns_per_op": 4961.39,
+      "stress_fail_ppm": 48,
+      "stress_corrupt": 0,
+      "smoke_pass": 1
+    },
+    {
+      "platform": "ESP32-S3-N16R8",
+      "dataset": "reference-2026-12-22",
+      "impl": "tlsf_of",
+      "pool_bytes": 65536,
+      "external_ram": 0,
+      "mixed_ns_per_op": 4797.97,
+      "fixed32_ns_per_pair": 3403.49,
+      "p50_ns": 3487.5,
+      "p99_ns": 5900.0,
+      "largest_pct": 96.8,
+      "fill32_pct": 87.6,
+      "fragment_refill_bytes": 36446,
+      "fragment_largest_bytes": 15872,
+      "stability_drift_x": 0.99,
+      "stability_end_leak_bytes": 0,
+      "stress_ops": 375000,
+      "stress_ns_per_op": 5174.2,
+      "stress_fail_ppm": 10,
+      "stress_corrupt": 0,
+      "smoke_pass": 1
+    },
+    {
+      "platform": "ESP32-S3-N16R8",
+      "dataset": "reference-2026-12-22",
+      "impl": "seg",
+      "pool_bytes": 65536,
+      "external_ram": 0,
+      "mixed_ns_per_op": 5135.5,
+      "fixed32_ns_per_pair": 3799.38,
+      "p50_ns": 3825.0,
+      "p99_ns": 7175.0,
+      "largest_pct": 98.1,
+      "fill32_pct": 65.3,
+      "fragment_refill_bytes": 31576,
+      "fragment_largest_bytes": 15756,
+      "stability_drift_x": 1.0,
+      "stability_end_leak_bytes": 0,
+      "stress_ops": 375000,
+      "stress_ns_per_op": 5459.83,
+      "stress_fail_ppm": 16,
+      "stress_corrupt": 0,
+      "smoke_pass": 1
+    },
+    {
+      "platform": "ESP32-S3-N16R8",
+      "dataset": "reference-2026-12-22",
+      "impl": "multiheap",
+      "pool_bytes": 65536,
+      "external_ram": 0,
+      "mixed_ns_per_op": 5286.54,
+      "fixed32_ns_per_pair": 4336.7,
+      "p50_ns": 3875.0,
+      "p99_ns": 6612.5,
+      "largest_pct": 96.8,
+      "fill32_pct": 87.7,
+      "fragment_refill_bytes": 36508,
+      "fragment_largest_bytes": 15872,
+      "stability_drift_x": 0.99,
+      "stability_end_leak_bytes": 0,
+      "stress_ops": 375000,
+      "stress_ns_per_op": 5648.89,
+      "stress_fail_ppm": 24,
+      "stress_corrupt": 0,
+      "smoke_pass": 1
+    },
+    {
+      "platform": "ESP32-S3-N16R8",
+      "dataset": "reference-2026-12-22",
+      "impl": "chain",
+      "pool_bytes": 65536,
+      "external_ram": 0,
+      "mixed_ns_per_op": 5360.95,
+      "fixed32_ns_per_pair": 3324.56,
+      "p50_ns": 3537.5,
+      "p99_ns": 7937.5,
+      "largest_pct": 99.9,
+      "fill32_pct": 66.6,
+      "fragment_refill_bytes": 31604,
+      "fragment_largest_bytes": 16236,
+      "stability_drift_x": 1.0,
+      "stability_end_leak_bytes": 0,
+      "stress_ops": 375000,
+      "stress_ns_per_op": 5626.02,
+      "stress_fail_ppm": 16,
+      "stress_corrupt": 0,
+      "smoke_pass": 1
+    },
+    {
+      "platform": "ESP32-S3-N16R8",
+      "dataset": "reference-2026-12-22",
+      "impl": "bitmap",
+      "pool_bytes": 65536,
+      "external_ram": 0,
+      "mixed_ns_per_op": 5461.33,
+      "fixed32_ns_per_pair": 3316.7,
+      "p50_ns": 2487.5,
+      "p99_ns": 12006.25,
+      "largest_pct": 98.4,
+      "fill32_pct": 78.7,
+      "fragment_refill_bytes": 28808,
+      "fragment_largest_bytes": 16192,
+      "stability_drift_x": 1.0,
+      "stability_end_leak_bytes": 0,
+      "stress_ops": 375000,
+      "stress_ns_per_op": 5781.63,
+      "stress_fail_ppm": 120,
+      "stress_corrupt": 0,
+      "smoke_pass": 1
+    },
+    {
+      "platform": "ESP32-S3-N16R8",
+      "dataset": "reference-2026-12-22",
+      "impl": "halfit",
+      "pool_bytes": 65536,
+      "external_ram": 0,
+      "mixed_ns_per_op": 6106.74,
+      "fixed32_ns_per_pair": 2588.77,
+      "p50_ns": 2650.0,
+      "p99_ns": 3668.75,
+      "largest_pct": 49.9,
+      "fill32_pct": 49.8,
+      "fragment_refill_bytes": 641,
+      "fragment_largest_bytes": 248,
+      "stability_drift_x": 0.99,
+      "stability_end_leak_bytes": 0,
+      "stress_ops": 375000,
+      "stress_ns_per_op": 4176.46,
+      "stress_fail_ppm": 741754,
+      "stress_corrupt": 0,
+      "smoke_pass": 1
+    },
+    {
+      "platform": "ESP32-S3-N16R8",
+      "dataset": "reference-2026-12-22",
+      "impl": "memsuite",
+      "pool_bytes": 65536,
+      "external_ram": 0,
+      "mixed_ns_per_op": 6489.72,
+      "fixed32_ns_per_pair": 3371.68,
+      "p50_ns": 4162.5,
+      "p99_ns": 16906.25,
+      "largest_pct": 6.2,
+      "fill32_pct": 23.5,
+      "fragment_refill_bytes": 10499,
+      "fragment_largest_bytes": 512,
+      "stability_drift_x": 0.99,
+      "stability_end_leak_bytes": 0,
+      "stress_ops": 375000,
+      "stress_ns_per_op": 6143.39,
+      "stress_fail_ppm": 650888,
+      "stress_corrupt": 0,
+      "smoke_pass": 0
+    },
+    {
+      "platform": "ESP32-S3-N16R8",
+      "dataset": "reference-2026-12-22",
+      "impl": "fr4_64",
+      "pool_bytes": 65536,
+      "external_ram": 0,
+      "mixed_ns_per_op": 7445.04,
+      "fixed32_ns_per_pair": 7075.42,
+      "p50_ns": 6187.5,
+      "p99_ns": 12168.75,
+      "largest_pct": 99.9,
+      "fill32_pct": 79.9,
+      "fragment_refill_bytes": 33173,
+      "fragment_largest_bytes": 16416,
+      "stability_drift_x": 1.0,
+      "stability_end_leak_bytes": 0,
+      "stress_ops": 375000,
+      "stress_ns_per_op": 7356.71,
+      "stress_fail_ppm": 5,
+      "stress_corrupt": 0,
+      "smoke_pass": 1
+    },
+    {
+      "platform": "ESP32-S3-N16R8",
+      "dataset": "reference-2026-12-22",
+      "impl": "fr5",
+      "pool_bytes": 65536,
+      "external_ram": 0,
+      "mixed_ns_per_op": 7943.1,
+      "fixed32_ns_per_pair": 7012.03,
+      "p50_ns": 6093.75,
+      "p99_ns": 12406.25,
+      "largest_pct": 99.9,
+      "fill32_pct": 79.9,
+      "fragment_refill_bytes": 33173,
+      "fragment_largest_bytes": 16416,
+      "stability_drift_x": 0.99,
+      "stability_end_leak_bytes": 0,
+      "stress_ops": 375000,
+      "stress_ns_per_op": 8421.26,
+      "stress_fail_ppm": 5,
+      "stress_corrupt": 0,
+      "smoke_pass": 1
+    },
+    {
+      "platform": "ESP32-S3-N16R8",
+      "dataset": "reference-2026-12-22",
+      "impl": "libc",
+      "pool_bytes": 65536,
+      "external_ram": 0,
+      "mixed_ns_per_op": 7961.88,
+      "fixed32_ns_per_pair": 9645.05,
+      "p50_ns": 7043.75,
+      "p99_ns": 10806.25,
+      "largest_pct": 100.0,
+      "fill32_pct": 200.0,
+      "fragment_refill_bytes": 0,
+      "fragment_largest_bytes": 65536,
+      "stability_drift_x": 1.0,
+      "stability_end_leak_bytes": 0,
+      "stress_ops": 375000,
+      "stress_ns_per_op": 8068.97,
+      "stress_fail_ppm": 0,
+      "stress_corrupt": 0,
+      "smoke_pass": 1
+    },
+    {
+      "platform": "STM32F407VET6",
+      "dataset": "fresh-2026-12-26",
+      "impl": "fr5",
+      "pool_bytes": 65536,
+      "external_ram": 0,
+      "mixed_ns_per_op": 4813.73,
+      "fixed32_ns_per_pair": 1272.32,
+      "p50_ns": 4363.1,
+      "p99_ns": 7077.38,
+      "largest_pct": 99.9,
+      "fill32_pct": 79.9,
+      "fragment_refill_bytes": 33173,
+      "fragment_largest_bytes": 16416,
+      "stability_drift_x": 1.0,
+      "stability_end_leak_bytes": 0,
+      "stress_ops": 375000,
+      "stress_ns_per_op": 4840.35,
+      "stress_fail_ppm": 8,
+      "stress_corrupt": 0,
+      "smoke_pass": 1
+    },
+    {
+      "platform": "STM32F407VET6",
+      "dataset": "fresh-2026-12-26",
+      "impl": "rtthread_of",
+      "pool_bytes": 65536,
+      "external_ram": 0,
+      "mixed_ns_per_op": 5234.93,
+      "fixed32_ns_per_pair": 1537.94,
+      "p50_ns": 4476.19,
+      "p99_ns": 10577.38,
+      "largest_pct": 99.8,
+      "fill32_pct": 72.6,
+      "fragment_refill_bytes": 32013,
+      "fragment_largest_bytes": 16408,
+      "stability_drift_x": 1.0,
+      "stability_end_leak_bytes": 0,
+      "stress_ops": 375000,
+      "stress_ns_per_op": 5098.02,
+      "stress_fail_ppm": 10,
+      "stress_corrupt": 0,
+      "smoke_pass": 1
+    },
+    {
+      "platform": "STM32F407VET6",
+      "dataset": "fresh-2026-12-26",
+      "impl": "rtthread",
+      "pool_bytes": 65536,
+      "external_ram": 0,
+      "mixed_ns_per_op": 5268.19,
+      "fixed32_ns_per_pair": 2681.73,
+      "p50_ns": 4517.86,
+      "p99_ns": 13267.86,
+      "largest_pct": 99.9,
+      "fill32_pct": 72.7,
+      "fragment_refill_bytes": 32191,
+      "fragment_largest_bytes": 16408,
+      "stability_drift_x": 0.99,
+      "stability_end_leak_bytes": 0,
+      "stress_ops": 375000,
+      "stress_ns_per_op": 4964.2,
+      "stress_fail_ppm": 5,
+      "stress_corrupt": 0,
+      "smoke_pass": 1
+    },
+    {
+      "platform": "STM32F407VET6",
+      "dataset": "fresh-2026-12-26",
+      "impl": "tlsf_of",
+      "pool_bytes": 65536,
+      "external_ram": 0,
+      "mixed_ns_per_op": 5421.24,
+      "fixed32_ns_per_pair": 3058.03,
+      "p50_ns": 4571.43,
+      "p99_ns": 6351.19,
+      "largest_pct": 96.8,
+      "fill32_pct": 87.6,
+      "fragment_refill_bytes": 36446,
+      "fragment_largest_bytes": 15872,
+      "stability_drift_x": 1.0,
+      "stability_end_leak_bytes": 0,
+      "stress_ops": 375000,
+      "stress_ns_per_op": 5579.48,
+      "stress_fail_ppm": 16,
+      "stress_corrupt": 0,
+      "smoke_pass": 1
+    },
+    {
+      "platform": "STM32F407VET6",
+      "dataset": "fresh-2026-12-26",
+      "impl": "tlsf_v2",
+      "pool_bytes": 65536,
+      "external_ram": 0,
+      "mixed_ns_per_op": 5513.67,
+      "fixed32_ns_per_pair": 2858.63,
+      "p50_ns": 4547.62,
+      "p99_ns": 6875.0,
+      "largest_pct": 96.8,
+      "fill32_pct": 79.9,
+      "fragment_refill_bytes": 34090,
+      "fragment_largest_bytes": 16376,
+      "stability_drift_x": 0.99,
+      "stability_end_leak_bytes": 0,
+      "stress_ops": 375000,
+      "stress_ns_per_op": 5670.67,
+      "stress_fail_ppm": 32,
+      "stress_corrupt": 0,
+      "smoke_pass": 1
+    },
+    {
+      "platform": "STM32F407VET6",
+      "dataset": "fresh-2026-12-26",
+      "impl": "bitmap",
+      "pool_bytes": 65536,
+      "external_ram": 0,
+      "mixed_ns_per_op": 5807.15,
+      "fixed32_ns_per_pair": 2829.71,
+      "p50_ns": 5970.24,
+      "p99_ns": 7005.95,
+      "largest_pct": 98.4,
+      "fill32_pct": 78.7,
+      "fragment_refill_bytes": 28808,
+      "fragment_largest_bytes": 16192,
+      "stability_drift_x": 1.0,
+      "stability_end_leak_bytes": 0,
+      "stress_ops": 375000,
+      "stress_ns_per_op": 6091.08,
+      "stress_fail_ppm": 186,
+      "stress_corrupt": 0,
+      "smoke_pass": 1
+    },
+    {
+      "platform": "STM32F407VET6",
+      "dataset": "fresh-2026-12-26",
+      "impl": "halfit",
+      "pool_bytes": 65536,
+      "external_ram": 0,
+      "mixed_ns_per_op": 6097.83,
+      "fixed32_ns_per_pair": 3095.05,
+      "p50_ns": 3434.52,
+      "p99_ns": 5005.95,
+      "largest_pct": 49.9,
+      "fill32_pct": 49.8,
+      "fragment_refill_bytes": 641,
+      "fragment_largest_bytes": 248,
+      "stability_drift_x": 1.0,
+      "stability_end_leak_bytes": 0,
+      "stress_ops": 375000,
+      "stress_ns_per_op": 5042.11,
+      "stress_fail_ppm": 1112632,
+      "stress_corrupt": 0,
+      "smoke_pass": 1
+    },
+    {
+      "platform": "STM32F407VET6",
+      "dataset": "fresh-2026-12-26",
+      "impl": "multiheap",
+      "pool_bytes": 65536,
+      "external_ram": 0,
+      "mixed_ns_per_op": 6098.54,
+      "fixed32_ns_per_pair": 3733.07,
+      "p50_ns": 5035.71,
+      "p99_ns": 7130.95,
+      "largest_pct": 96.8,
+      "fill32_pct": 87.7,
+      "fragment_refill_bytes": 36508,
+      "fragment_largest_bytes": 15872,
+      "stability_drift_x": 1.0,
+      "stability_end_leak_bytes": 0,
+      "stress_ops": 375000,
+      "stress_ns_per_op": 6246.08,
+      "stress_fail_ppm": 16,
+      "stress_corrupt": 0,
+      "smoke_pass": 1
+    },
+    {
+      "platform": "STM32F407VET6",
+      "dataset": "fresh-2026-12-26",
+      "impl": "buddy",
+      "pool_bytes": 65536,
+      "external_ram": 0,
+      "mixed_ns_per_op": 6126.06,
+      "fixed32_ns_per_pair": 2978.98,
+      "p50_ns": 4386.9,
+      "p99_ns": 5089.29,
+      "largest_pct": 49.9,
+      "fill32_pct": 49.6,
+      "fragment_refill_bytes": 559,
+      "fragment_largest_bytes": 496,
+      "stability_drift_x": 0.99,
+      "stability_end_leak_bytes": 0,
+      "stress_ops": 375000,
+      "stress_ns_per_op": 5411.93,
+      "stress_fail_ppm": 812816,
+      "stress_corrupt": 0,
+      "smoke_pass": 1
+    },
+    {
+      "platform": "STM32F407VET6",
+      "dataset": "fresh-2026-12-26",
+      "impl": "chain",
+      "pool_bytes": 65536,
+      "external_ram": 0,
+      "mixed_ns_per_op": 6219.26,
+      "fixed32_ns_per_pair": 2882.63,
+      "p50_ns": 4666.67,
+      "p99_ns": 9125.0,
+      "largest_pct": 99.9,
+      "fill32_pct": 66.6,
+      "fragment_refill_bytes": 31604,
+      "fragment_largest_bytes": 16236,
+      "stability_drift_x": 1.0,
+      "stability_end_leak_bytes": 0,
+      "stress_ops": 375000,
+      "stress_ns_per_op": 6311.67,
+      "stress_fail_ppm": 10,
+      "stress_corrupt": 0,
+      "smoke_pass": 1
+    },
+    {
+      "platform": "STM32F407VET6",
+      "dataset": "fresh-2026-12-26",
+      "impl": "seg",
+      "pool_bytes": 65536,
+      "external_ram": 0,
+      "mixed_ns_per_op": 6275.18,
+      "fixed32_ns_per_pair": 3840.96,
+      "p50_ns": 4994.05,
+      "p99_ns": 8654.76,
+      "largest_pct": 98.1,
+      "fill32_pct": 65.3,
+      "fragment_refill_bytes": 31576,
+      "fragment_largest_bytes": 15756,
+      "stability_drift_x": 1.0,
+      "stability_end_leak_bytes": 0,
+      "stress_ops": 375000,
+      "stress_ns_per_op": 6470.22,
+      "stress_fail_ppm": 10,
+      "stress_corrupt": 0,
+      "smoke_pass": 1
+    },
+    {
+      "platform": "STM32F407VET6",
+      "dataset": "fresh-2026-12-26",
+      "impl": "tlsf_v1",
+      "pool_bytes": 65536,
+      "external_ram": 0,
+      "mixed_ns_per_op": 6931.87,
+      "fixed32_ns_per_pair": 5948.83,
+      "p50_ns": 5392.86,
+      "p99_ns": 9172.62,
+      "largest_pct": 96.8,
+      "fill32_pct": 66.6,
+      "fragment_refill_bytes": 30751,
+      "fragment_largest_bytes": 15856,
+      "stability_drift_x": 1.0,
+      "stability_end_leak_bytes": 0,
+      "stress_ops": 375000,
+      "stress_ns_per_op": 7160.44,
+      "stress_fail_ppm": 32,
+      "stress_corrupt": 0,
+      "smoke_pass": 1
+    },
+    {
+      "platform": "STM32F407VET6",
+      "dataset": "fresh-2026-12-26",
+      "impl": "libc",
+      "pool_bytes": 65536,
+      "external_ram": 0,
+      "mixed_ns_per_op": 7187.41,
+      "fixed32_ns_per_pair": 0.0,
+      "p50_ns": 5583.33,
+      "p99_ns": 5601.19,
+      "largest_pct": 0.0,
+      "fill32_pct": 0.0,
+      "fragment_refill_bytes": 0,
+      "fragment_largest_bytes": 12,
+      "stability_drift_x": 1.0,
+      "stability_end_leak_bytes": 0,
+      "stress_ops": 375000,
+      "stress_ns_per_op": 7115.32,
+      "stress_fail_ppm": 1927114,
+      "stress_corrupt": 0,
+      "smoke_pass": 0
+    },
+    {
+      "platform": "STM32F407VET6",
+      "dataset": "fresh-2026-12-26",
+      "impl": "memsuite",
+      "pool_bytes": 65536,
+      "external_ram": 0,
+      "mixed_ns_per_op": 7663.31,
+      "fixed32_ns_per_pair": 3557.67,
+      "p50_ns": 5101.19,
+      "p99_ns": 14750.0,
+      "largest_pct": 6.2,
+      "fill32_pct": 23.5,
+      "fragment_refill_bytes": 10499,
+      "fragment_largest_bytes": 512,
+      "stability_drift_x": 0.99,
+      "stability_end_leak_bytes": 0,
+      "stress_ops": 375000,
+      "stress_ns_per_op": 7378.16,
+      "stress_fail_ppm": 650888,
+      "stress_corrupt": 0,
+      "smoke_pass": 0
+    }
+  ]
+}
