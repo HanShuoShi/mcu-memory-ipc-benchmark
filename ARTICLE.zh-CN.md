@@ -142,7 +142,20 @@ S31 原始比值是 0.99994 等，四舍五入显示 1.000。原始九次 Trial 
 - 依赖加载 S31 0.588，比 S3/F407 的 0.500 略快；这是热 SRAM 小循环的加载延迟特征，不是内存带宽。
 - **IPC 不是性能的全部。**实际时间≈动态指令数/(IPC×频率)。不同 ISA 执行同一任务所需指令数不同，PC/业务程序还会遇到缓存未命中、Flash/PSRAM 等待、DMA、中断、并发。这里只测 CPU0，没有测第二主核、LP 核、FPU/DSP/MAC、原子操作或真实业务程序。
 
-## 四、实用选型建议
+## 四、四类测试：性能、压力、稳定性、实战项目场景（2026-12-27 补充）
+
+> 完整表格、场景参数与边界见 [docs/four_test_categories.md](docs/four_test_categories.md)。以下数字均来自本仓库已有 JSONL 的重新汇总，本次**没有新增上板测量**。
+
+| 类别 | 用例与规模 | 关键结果 |
+|---|---|---|
+| **性能测试** | 100,000 次随机混负载（50% 申请 / 30% 释放 / 20% 重分配，16–2048 B）；16–1024 B 固定尺寸；5 组 IPC 内核 | 64 KB 混负载 TLSF v2：S31 **1.79** / S3 4.64 / F407 5.51 µs/op；p99 2.72 / 6.06 / 6.88 µs。按频率归一化约 572 / 743 / 926 cycles/op（由 ns×频率换算，非原始字段）。IPC 见 §3.1 |
+| **压力测试** | `stress`：375,000 次操作、8–4096 B、开启数据/重叠检查；另有 9 个带 TTL 的场景合计每实现 2,320,000 次操作 | 所有 64 KB 实现 `stress_corrupt=0`。过载失败 ppm：heap_4/5 5–8、官方 TLSF 10–16、TLSF v2 S31/S3 48、F407 32。9 场景 TTL 失败率：heap_4/5 **7,751 ppm** 最低，TLSF v2 8,477，Half-Fit 574,624 |
+| **稳定性测试** | 6 窗口 × 30,000 次操作（180,000 次/实现，16–2048 B）；重复采集对比 | 固定 arena 实现 `drift_x100` 0.98–1.00（末窗/首窗耗时），`end_leak=0`。STM32 A/B 重跑与 12-22 原数据最大差 **0.00021%**；S31 第二轮前 8 项差 −0.30%～+0.19%，随后在 RT-Thread 移植版停滞，只作未完成前缀；S3 内存为历史样本 |
+| **实战项目场景测试** | 9 个 `scenario_*`：proto / gui / sensor / json / log / audio / task / stream / mixed（TTL 驱动、尺寸与寿命随场景变化） | 同一实现的三平台 TTL 失败率一致（如 TLSF v2 8,477 ppm）；S31 上 TLSF v2 九场景加权 2.44 µs/op，且是失败率低于 1% 的实现中最快。**这是合成应用场景模拟，不是完整工程端到端实测** |
+
+读法提醒：`stress_fail_ppm` 与 TTL 场景失败率是**过载下的分配失败率**，不是内存损坏率；6 窗口稳定性测试是短时确定性负载，不是长时老化；所有内存测试均为单任务、无锁、无并发/ISR。逐场景结果见 [results/scenario_summary.csv](results/scenario_summary.csv) 与 [results/scenario_breakdown.csv](results/scenario_breakdown.csv)，由 [tools/summarize_scenarios.py](tools/summarize_scenarios.py) 复算。
+
+## 五、实用选型建议
 
 | 场景 | 可以优先试 |
 |---|---|
@@ -155,10 +168,11 @@ S31 原始比值是 0.99994 等，四舍五入显示 1.000。原始九次 Trial 
 
 不建议把 libc、Half-Fit、Slab+伙伴套件或未修复的 RB_Tree 直接作为本例的通用 64 KB 堆。数据、源码和反例的意义就在于帮助选择方法和验证边界，而不是制造“唯一冠军”。
 
-## 五、复现与数据
+## 六、复现与数据
 
 - [内存报告与完整限制](docs/memory_benchmark_original.md)
 - [IPC 报告与计数审计](docs/ipc_benchmark_original.md)
+- [四类测试补充：性能 / 压力 / 稳定性 / 实战项目场景](docs/four_test_categories.md)、[scenario_summary.csv](results/scenario_summary.csv)、[scenario_breakdown.csv](results/scenario_breakdown.csv)
 - [内存汇总 CSV](results/memory_summary.csv)、[IPC 汇总 CSV](results/ipc_summary.csv)
 - `data/memory/`：S31 主样本、S31 第二轮未完成前缀、STM32 A/B 新鲜结果、ESP32-S3 的 2026-12-22 原始 JSONL
 - `data/ipc/`：三颗芯片各 47 条原始记录（meta + 5×9 trial + done）

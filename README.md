@@ -12,6 +12,8 @@ Published: 2026-12-26 · 作者：[@HanShuoShi](https://github.com/HanShuoShi)
 1. **内存分配器横向对比**：ESP32-S31 片内 64 KB 上新测 13 个通用/可移植实现，以及 STM32F407、ESP32-S3 的实机对照。包含 FreeRTOS 官方 heap_4/heap_5、RT-Thread 官方 small-memory 与工程内移植版、作者自研的 TLSF v2、bitmap、多级链表等。
 2. **标量 IPC 微基准**：三颗芯片新测五组手写汇编循环（依赖/独立整数加、依赖/独立整数乘、依赖加载），用各自硬件周期计数器和反汇编计数得到 IPC。
 
+**四类测试补充（2026-12-27）：[docs/four_test_categories.md](docs/four_test_categories.md)** — 按**性能、压力、稳定性、实战项目场景**重新汇总现有原始 JSONL。新增 `results/scenario_summary.csv`（平台×实现）与 `results/scenario_breakdown.csv`（平台×实现×场景），由 `tools/summarize_scenarios.py` 复算；本次不新增上板测量。这里的“实战项目”是 `MemTest` 既有的 9 个 `scenario_*` 应用场景模拟，不是完整工程端到端实测。
+
 ## 一眼看结论
 
 - ESP32-S31 64 KB 片内 RAM：**TLSF v2 综合最均衡**，混合 1.79 µs/op、p99 2.72 µs；官方 TLSF/multi_heap 的容量与碎片更高，并非 v2 每项都第一。
@@ -32,7 +34,9 @@ Published: 2026-12-26 · 作者：[@HanShuoShi](https://github.com/HanShuoShi)
 |---|---|
 | [ARTICLE.zh-CN.md](ARTICLE.zh-CN.md) | 可直接阅读/引用的完整中文技术文章 |
 | [docs/](docs/) | 两套实验的详细原始报告（针对发布包调整了链接与个人路径） |
+| [docs/four_test_categories.md](docs/four_test_categories.md) | 四类测试补充：性能、压力、稳定性、实战项目场景（2026-12-27） |
 | [results/](results/) | 归一化 CSV、JSON 指标、反汇编指令计数审计 |
+| [tools/summarize_scenarios.py](tools/summarize_scenarios.py) | 从 `data/memory/*.jsonl` 复算 9 个应用场景的汇总（stdlib only） |
 | [data/memory/](data/memory/) | 内存原始 JSONL：S31 主样本/未完成复测前缀、STM32 A/B、S3 历史数据 |
 | [data/ipc/](data/ipc/) | 三颗芯片各 47 行 IPC 原始记录 |
 | [figures/](figures/) | S31 混负载与 p99 图 |

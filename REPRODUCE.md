@@ -26,6 +26,8 @@ python .\source\ipc_run_20261226\tools\analyze_ipc.py
 
 内存归一化脚本 `source/hardware_run_20261226/tools/analyze_run.py` 期望相邻的 `source/MemTest/{tools,report}` 与 `source/hardware_run_20261226/data` 布局；原始 S3 历史数据重命名放在 `data/memory/`。复算前可将对应 JSONL 复制到脚本预期的 `data/` 并保持值/行不变。它的“新测 STM32 A/B”和“S31 主样本”路径和内容见测试目录。公开的主结果表在 `results/`，每行可直接回链原始 trial 的 cycles。
 
+四类测试补充（性能 / 压力 / 稳定性 / 实战项目场景，2026-12-27）：`python .\tools\summarize_scenarios.py` 只读取 `data/memory/*.jsonl` 中的 `scenario_*`、`pool==65536` 记录，生成 `results/scenario_summary.csv`（平台×实现，40 行）与 `results/scenario_breakdown.csv`（平台×实现×场景，360 行），不修改原始数据。合计字段为 ops/n_fail/total_ns 求和；`weighted_ns_per_op_x100=(total_ns*100)/ops`、`fail_rate_ppm=(n_fail*1000000)/ops` 四舍五入。测试定义、四类测试表与边界见 [docs/four_test_categories.md](docs/four_test_categories.md)。
+
 ## 3. 内存实验环境
 
 - **S3**：内存历史数据由 ESP-IDF v5.5.6、xtensa-esp-elf-gcc 14.2.0 构建，原内存固件 meta 记的 cycles_per_ns 为 160 MHz；本轮新 IPC 固件单独配置到 240 MHz，二者不要混为同一个实验频率。
@@ -81,3 +83,4 @@ python .\source\ipc_run_20261226\tools\capture_fresh.py COM3 <out.jsonl> <raw.tx
 - S3 内存为早期实测同工作区数据，不是 2026-12-26 新重烧。
 - IPC 只有 CPU0/单核；不是第二主核、SMP、LP 核或生产业务的 IPC。
 - 没有任何并发/长时老化/产品认证结论。用 Issue 报告时请带原始数据与可复验步骤。
+- 四类测试补充（2026-12-27）只是对已有 JSONL 的重新汇总，没有新增上板测量；“实战项目场景”是既有的 9 个 `scenario_*` 合成应用场景模拟，不是完整工程端到端实测。
