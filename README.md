@@ -9,6 +9,8 @@ Published: 2026-12-26 · Supplemented: 2026-12-27 · 作者：[@HanShuoShi](http
 
 **2026-12-27 补充四类测试细表：[SUPPLEMENT.zh-CN.md](SUPPLEMENT.zh-CN.md)** ——压力/数据完整性、六窗口稳定性、九类实战场景模拟、固定尺寸与存活规模性能曲线。补充是从同一批原始 trial 重新分析并修订文档口径，没有把旧数据标成新测；仍旧是单核、合成负载，不是完整实际应用项目认证。
 
+同日还合入了另一份按四类测试组织的汇总：[docs/four_test_categories.md](docs/four_test_categories.md)。它对应 [scenario_summary.csv](results/scenario_summary.csv)、[scenario_breakdown.csv](results/scenario_breakdown.csv) 和 [tools/summarize_scenarios.py](tools/summarize_scenarios.py)；`SUPPLEMENT.zh-CN.md` 则对应更细的 `performance_detail/stress_detail/stability_*/scenario_detail/scenario_weighted` 六张表及 `tools/analyze_supplement.py`。两套派生表均来自同一批原始 JSONL，口径一致，均未新增上板测量。
+
 文章同时讨论两套实验：
 
 1. **内存分配器横向对比**：ESP32-S31 片内 64 KB 上新测 13 个通用/可移植实现，以及 STM32F407、ESP32-S3 的实机对照。包含 FreeRTOS 官方 heap_4/heap_5、RT-Thread 官方 small-memory 与工程内移植版、作者自研的 TLSF v2、bitmap、多级链表等。
@@ -34,7 +36,7 @@ Published: 2026-12-26 · Supplemented: 2026-12-27 · 作者：[@HanShuoShi](http
 |---|---|
 | [ARTICLE.zh-CN.md](ARTICLE.zh-CN.md) | 可直接阅读/引用的完整中文技术文章 |
 | [SUPPLEMENT.zh-CN.md](SUPPLEMENT.zh-CN.md) | 2026-12-27新增：性能细表、压力、稳定性、九类场景模拟完整分析 |
-| [docs/](docs/) | 两套实验的详细原始报告（针对发布包调整了链接与个人路径） |
+| [docs/](docs/) | 两套实验的详细原始报告、独立的四类测试汇总与场景表说明（针对发布包调整了链接与个人路径） |
 | [results/](results/) | 归一化 CSV、JSON 指标、反汇编计数审计、补充四类测试细表 |
 | [data/memory/](data/memory/) | 内存原始 JSONL：S31 主样本/未完成复测前缀、STM32 A/B、S3 历史数据 |
 | [data/ipc/](data/ipc/) | 三颗芯片各 47 行 IPC 原始记录 |

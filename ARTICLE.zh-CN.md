@@ -151,6 +151,8 @@ S31 原始比值是 0.99994 等，四舍五入显示 1.000。原始九次 Trial 
 - **稳定性：** 6窗×30,000次。S31 各实现首末窗漂移乘100记录为0.99–1.00、六窗CV最大0.524%；能统计可用的实现六窗字节数恒定。注意这只是约0.3–1秒的短窗重复，不是长时老化；官方 RT-Thread 适配无 `avail` 统计，不把它表里的0当泄漏证据。见 [stability_summary.csv](results/stability_summary.csv) 与 [stability_windows.csv](results/stability_windows.csv)。
 - **实战场景模拟：** 九类TTL负载合并加权后，S31固定arena实现里 FreeRTOS heap_4/5 成功比例最高约99.2249%，RT-Thread官方99.1939%，TLSF v2 99.1523%，位图98.9929%，Half-Fit仅42.5376%。协议/传感器小对象画像在这些池和参数下基本不失败，GUI/stream/mixed更容易打满64 KB。**这些是合成应用画像，不是实际完整网络、GUI、音频或文件系统项目。**完整场景定义、每场景失败矩阵和360行数据见 [SUPPLEMENT.zh-CN.md](SUPPLEMENT.zh-CN.md) 与 `results/scenario_*.csv`。
 
+另有一份同日的四类测试汇总 [docs/four_test_categories.md](docs/four_test_categories.md)，对应 [scenario_summary.csv](results/scenario_summary.csv)、[scenario_breakdown.csv](results/scenario_breakdown.csv) 及 [tools/summarize_scenarios.py](tools/summarize_scenarios.py)。它与上面的 SUPPLEMENT 由两套独立脚本从同一原始数据派生，均保留在仓库中，便于交叉核对。
+
 ## 四、实用选型建议
 
 | 场景 | 可以优先试 |

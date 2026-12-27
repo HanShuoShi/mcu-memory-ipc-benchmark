@@ -34,6 +34,14 @@ python .\tools\analyze_supplement.py
 
 它只读 `results/memory_metrics_all.json`、`data/memory/` 原始JSONL和 `source/MemTest/report/analysis.json` 的历史S3指标，输出 `results/performance_detail.csv`、`stress_detail.csv`、`stability_summary.csv`、`stability_windows.csv`、`scenario_detail.csv`、`scenario_weighted.csv`。这些是同一批实机数据的派生表，不是新的硬件运行；场景模拟不是完整实际应用。
 
+仓库还合入了另一套独立的场景汇总脚本（与上述表来自同一原始数据）：
+
+```powershell
+python .\tools\summarize_scenarios.py
+```
+
+它只读取 `data/memory/*.jsonl` 中的 `scenario_*`、`pool==65536` 记录，生成 `results/scenario_summary.csv`（平台×实现，40行）与 `results/scenario_breakdown.csv`（平台×实现×场景，360行），不修改原始数据。合计字段为 ops/n_fail/total_ns 求和；`weighted_ns_per_op_x100=(total_ns*100)/ops`、`fail_rate_ppm=(n_fail*1000000)/ops` 四舍五入。测试定义、四类测试表与边界见 [docs/four_test_categories.md](docs/four_test_categories.md)。该文档的“实战项目场景”仍是既有九类合成负载，不是完整工程端到端实测。
+
 ## 3. 内存实验环境
 
 - **S3**：内存历史数据由 ESP-IDF v5.5.6、xtensa-esp-elf-gcc 14.2.0 构建，原内存固件 meta 记的 cycles_per_ns 为 160 MHz；本轮新 IPC 固件单独配置到 240 MHz，二者不要混为同一个实验频率。
