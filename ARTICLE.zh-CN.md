@@ -1,6 +1,6 @@
 # ESP32-S31、ESP32-S3、STM32F407VET6 实测：内存分配器谁更强？标量 IPC 又是什么水平？
 
-> 发布日期：2026-12-26  
+> 发布日期：2026-12-26 · 补充数据更新：2026-12-27  
 > 仓库：<https://github.com/HanShuoShi/mcu-memory-ipc-benchmark>  
 > 定位：一份可复现的微基准记录，不是“全网首发”声明，也不是产品级认证。
 
@@ -142,20 +142,16 @@ S31 原始比值是 0.99994 等，四舍五入显示 1.000。原始九次 Trial 
 - 依赖加载 S31 0.588，比 S3/F407 的 0.500 略快；这是热 SRAM 小循环的加载延迟特征，不是内存带宽。
 - **IPC 不是性能的全部。**实际时间≈动态指令数/(IPC×频率)。不同 ISA 执行同一任务所需指令数不同，PC/业务程序还会遇到缓存未命中、Flash/PSRAM 等待、DMA、中断、并发。这里只测 CPU0，没有测第二主核、LP 核、FPU/DSP/MAC、原子操作或真实业务程序。
 
-## 四、四类测试：性能、压力、稳定性、实战项目场景（2026-12-27 补充）
+## 补充：压力、稳定性、实战场景模拟与性能细表（2026-12-27 更新）
 
-> 完整表格、场景参数与边界见 [docs/four_test_categories.md](docs/four_test_categories.md)。以下数字均来自本仓库已有 JSONL 的重新汇总，本次**没有新增上板测量**。
+新增的 [SUPPLEMENT.zh-CN.md](SUPPLEMENT.zh-CN.md) 从已公开原始记录导出更细的四类表，没有把旧数据改称新测：
 
-| 类别 | 用例与规模 | 关键结果 |
-|---|---|---|
-| **性能测试** | 100,000 次随机混负载（50% 申请 / 30% 释放 / 20% 重分配，16–2048 B）；16–1024 B 固定尺寸；5 组 IPC 内核 | 64 KB 混负载 TLSF v2：S31 **1.79** / S3 4.64 / F407 5.51 µs/op；p99 2.72 / 6.06 / 6.88 µs。按频率归一化约 572 / 743 / 926 cycles/op（由 ns×频率换算，非原始字段）。IPC 见 §3.1 |
-| **压力测试** | `stress`：375,000 次操作、8–4096 B、开启数据/重叠检查；另有 9 个带 TTL 的场景合计每实现 2,320,000 次操作 | 所有 64 KB 实现 `stress_corrupt=0`。过载失败 ppm：heap_4/5 5–8、官方 TLSF 10–16、TLSF v2 S31/S3 48、F407 32。9 场景 TTL 失败率：heap_4/5 **7,751 ppm** 最低，TLSF v2 8,477，Half-Fit 574,624 |
-| **稳定性测试** | 6 窗口 × 30,000 次操作（180,000 次/实现，16–2048 B）；重复采集对比 | 固定 arena 实现 `drift_x100` 0.98–1.00（末窗/首窗耗时），`end_leak=0`。STM32 A/B 重跑与 12-22 原数据最大差 **0.00021%**；S31 第二轮前 8 项差 −0.30%～+0.19%，随后在 RT-Thread 移植版停滞，只作未完成前缀；S3 内存为历史样本 |
-| **实战项目场景测试** | 9 个 `scenario_*`：proto / gui / sensor / json / log / audio / task / stream / mixed（TTL 驱动、尺寸与寿命随场景变化） | 同一实现的三平台 TTL 失败率一致（如 TLSF v2 8,477 ppm）；S31 上 TLSF v2 九场景加权 2.44 µs/op，且是失败率低于 1% 的实现中最快。**这是合成应用场景模拟，不是完整工程端到端实测** |
+- **性能细表：** S31 的固定16–1024 B申请/释放对、p50/p90/p99/p99.9，以及存活对象8→256的规模曲线。TLSF v2 固定块约0.97–0.98 µs、p99 2.72 µs，扩到256个活跃槽仍约1.64 µs；官方 RT-Thread 固定块约0.55 µs最快，但规模升到256时从1.55升到2.69 µs。完整数值见 [performance_detail.csv](results/performance_detail.csv)。
+- **压力：** 375,000次、8–4096 B的过载混合流。S31 所有13实现数据标记损坏计数为0，但失败率差别很大：FreeRTOS heap_4/5约5–8 ppm、TLSF v2 48 ppm、位图120 ppm、Half-Fit 1,112,632 ppm、Slab+伙伴216,962 ppm。后者即使时间快也主要是失败后少做了工作。见 [stress_detail.csv](results/stress_detail.csv)。
+- **稳定性：** 6窗×30,000次。S31 各实现首末窗漂移乘100记录为0.99–1.00、六窗CV最大0.524%；能统计可用的实现六窗字节数恒定。注意这只是约0.3–1秒的短窗重复，不是长时老化；官方 RT-Thread 适配无 `avail` 统计，不把它表里的0当泄漏证据。见 [stability_summary.csv](results/stability_summary.csv) 与 [stability_windows.csv](results/stability_windows.csv)。
+- **实战场景模拟：** 九类TTL负载合并加权后，S31固定arena实现里 FreeRTOS heap_4/5 成功比例最高约99.2249%，RT-Thread官方99.1939%，TLSF v2 99.1523%，位图98.9929%，Half-Fit仅42.5376%。协议/传感器小对象画像在这些池和参数下基本不失败，GUI/stream/mixed更容易打满64 KB。**这些是合成应用画像，不是实际完整网络、GUI、音频或文件系统项目。**完整场景定义、每场景失败矩阵和360行数据见 [SUPPLEMENT.zh-CN.md](SUPPLEMENT.zh-CN.md) 与 `results/scenario_*.csv`。
 
-读法提醒：`stress_fail_ppm` 与 TTL 场景失败率是**过载下的分配失败率**，不是内存损坏率；6 窗口稳定性测试是短时确定性负载，不是长时老化；所有内存测试均为单任务、无锁、无并发/ISR。逐场景结果见 [results/scenario_summary.csv](results/scenario_summary.csv) 与 [results/scenario_breakdown.csv](results/scenario_breakdown.csv)，由 [tools/summarize_scenarios.py](tools/summarize_scenarios.py) 复算。
-
-## 五、实用选型建议
+## 四、实用选型建议
 
 | 场景 | 可以优先试 |
 |---|---|
@@ -168,11 +164,10 @@ S31 原始比值是 0.99994 等，四舍五入显示 1.000。原始九次 Trial 
 
 不建议把 libc、Half-Fit、Slab+伙伴套件或未修复的 RB_Tree 直接作为本例的通用 64 KB 堆。数据、源码和反例的意义就在于帮助选择方法和验证边界，而不是制造“唯一冠军”。
 
-## 六、复现与数据
+## 五、复现与数据
 
 - [内存报告与完整限制](docs/memory_benchmark_original.md)
 - [IPC 报告与计数审计](docs/ipc_benchmark_original.md)
-- [四类测试补充：性能 / 压力 / 稳定性 / 实战项目场景](docs/four_test_categories.md)、[scenario_summary.csv](results/scenario_summary.csv)、[scenario_breakdown.csv](results/scenario_breakdown.csv)
 - [内存汇总 CSV](results/memory_summary.csv)、[IPC 汇总 CSV](results/ipc_summary.csv)
 - `data/memory/`：S31 主样本、S31 第二轮未完成前缀、STM32 A/B 新鲜结果、ESP32-S3 的 2026-12-22 原始 JSONL
 - `data/ipc/`：三颗芯片各 47 条原始记录（meta + 5×9 trial + done）

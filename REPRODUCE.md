@@ -26,7 +26,13 @@ python .\source\ipc_run_20261226\tools\analyze_ipc.py
 
 内存归一化脚本 `source/hardware_run_20261226/tools/analyze_run.py` 期望相邻的 `source/MemTest/{tools,report}` 与 `source/hardware_run_20261226/data` 布局；原始 S3 历史数据重命名放在 `data/memory/`。复算前可将对应 JSONL 复制到脚本预期的 `data/` 并保持值/行不变。它的“新测 STM32 A/B”和“S31 主样本”路径和内容见测试目录。公开的主结果表在 `results/`，每行可直接回链原始 trial 的 cycles。
 
-四类测试补充（性能 / 压力 / 稳定性 / 实战项目场景，2026-12-27）：`python .\tools\summarize_scenarios.py` 只读取 `data/memory/*.jsonl` 中的 `scenario_*`、`pool==65536` 记录，生成 `results/scenario_summary.csv`（平台×实现，40 行）与 `results/scenario_breakdown.csv`（平台×实现×场景，360 行），不修改原始数据。合计字段为 ops/n_fail/total_ns 求和；`weighted_ns_per_op_x100=(total_ns*100)/ops`、`fail_rate_ppm=(n_fail*1000000)/ops` 四舍五入。测试定义、四类测试表与边界见 [docs/four_test_categories.md](docs/four_test_categories.md)。
+2026-12-27 的性能细表/压力/稳定性/场景模拟表可以直接从公开数据重算，无额外依赖：
+
+```powershell
+python .\tools\analyze_supplement.py
+```
+
+它只读 `results/memory_metrics_all.json`、`data/memory/` 原始JSONL和 `source/MemTest/report/analysis.json` 的历史S3指标，输出 `results/performance_detail.csv`、`stress_detail.csv`、`stability_summary.csv`、`stability_windows.csv`、`scenario_detail.csv`、`scenario_weighted.csv`。这些是同一批实机数据的派生表，不是新的硬件运行；场景模拟不是完整实际应用。
 
 ## 3. 内存实验环境
 
@@ -83,4 +89,3 @@ python .\source\ipc_run_20261226\tools\capture_fresh.py COM3 <out.jsonl> <raw.tx
 - S3 内存为早期实测同工作区数据，不是 2026-12-26 新重烧。
 - IPC 只有 CPU0/单核；不是第二主核、SMP、LP 核或生产业务的 IPC。
 - 没有任何并发/长时老化/产品认证结论。用 Issue 报告时请带原始数据与可复验步骤。
-- 四类测试补充（2026-12-27）只是对已有 JSONL 的重新汇总，没有新增上板测量；“实战项目场景”是既有的 9 个 `scenario_*` 合成应用场景模拟，不是完整工程端到端实测。

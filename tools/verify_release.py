@@ -54,6 +54,26 @@ def main():
                 assert r["instructions"] == r["iters"] * r["instr_per_iter"]
                 assert r["ipc_x1000"] == r["instructions"] * 1000 // r["cycles"]
     print("IPC integer checks OK")
+
+    expected_rows = {
+        "performance_detail.csv": 40,
+        "stress_detail.csv": 40,
+        "stability_summary.csv": 40,
+        "stability_windows.csv": 240,
+        "scenario_detail.csv": 360,
+        "scenario_weighted.csv": 40,
+    }
+    tables = {}
+    for name, expected in expected_rows.items():
+        with (ROOT / "results" / name).open(encoding="utf-8-sig", newline="") as f:
+            tables[name] = list(csv.DictReader(f))
+        assert len(tables[name]) == expected, (name, len(tables[name]))
+        print("supplement table OK", name, "rows=", expected)
+    assert all(int(r["corrupt"]) == 0 for r in tables["stress_detail.csv"])
+    assert all(int(r["ops"]) == 30000 for r in tables["stability_windows.csv"])
+    assert all(int(r["ops_total"]) == 2320000 for r in tables["scenario_weighted.csv"])
+    assert all(int(r["ops"]) > 0 for r in tables["scenario_detail.csv"])
+    print("supplement invariants OK: stress corrupt=0, six 30k windows, nine-scenario total=2,320,000 ops")
     print("ALL PUBLIC INTEGRITY CHECKS PASSED")
 
 
